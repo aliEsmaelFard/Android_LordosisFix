@@ -1,0 +1,759 @@
+{
+ "credit": "OwnGym exercise library (CC BY 4.0) - https://assets.owngym.app - Persian translation added",
+ "exercises": [
+  {
+   "id": "cat-cow-stretch",
+   "phase": 1,
+   "name_en": "Cat-Cow Stretch",
+   "name_fa": "کشش گربه و گاو",
+   "kind": "stretch",
+   "level": "beginner",
+   "equipment": "bodyweight",
+   "steps_fa": [
+    "چهار دست و پا شوید؛ دست‌ها زیر شانه‌ها باشند.",
+    "با بازدم کمر را گرد کنید و چانه و لگن را به داخل جمع کنید.",
+    "با دم شکم را رو به پایین رها کنید و سینه و دنبالچه را بالا بیاورید.",
+    "آرام بین این دو حالت حرکت کنید.",
+    "سرعت حرکت را با نفس خود تنظیم کنید."
+   ],
+   "steps_en": [
+    "Get on all fours with your hands under your shoulders.",
+    "Breathe out and round your back, tucking your chin and hips.",
+    "Breathe in and drop your belly, lifting your chest and tailbone.",
+    "Move slowly between the two positions.",
+    "Let your breathing set the pace."
+   ],
+   "gifs": {
+    "female": "gifs/female/cat-cow-stretch.gif",
+    "male": "gifs/male/cat-cow-stretch.gif"
+   }
+  },
+  {
+   "id": "childs-pose",
+   "phase": 1,
+   "name_en": "Child's Pose",
+   "name_fa": "حالت کودک",
+   "kind": "stretch",
+   "level": "beginner",
+   "equipment": "bodyweight",
+   "steps_fa": [
+    "روی زمین زانو بزنید و روی پاشنه‌ها بنشینید.",
+    "زانوها را کمی بیشتر از عرض لگن باز کنید.",
+    "دست‌ها را رو به جلو ببرید و پیشانی را روی زمین بگذارید.",
+    "بگذارید سینه به سمت زمین پایین برود.",
+    "آرام نفس بکشید و همین حالت را نگه دارید."
+   ],
+   "steps_en": [
+    "Kneel on the floor and sit back onto your heels.",
+    "Open your knees a little wider than your hips.",
+    "Walk your hands forward and rest your forehead on the floor.",
+    "Let your chest sink towards the ground.",
+    "Breathe slowly and hold the position."
+   ],
+   "gifs": {
+    "female": "gifs/female/childs-pose.gif",
+    "male": "gifs/male/childs-pose.gif"
+   }
+  },
+  {
+   "id": "dead-bug",
+   "phase": 1,
+   "name_en": "Dead Bug",
+   "name_fa": "حرکت سوسک مرده (Dead Bug)",
+   "kind": "calisthenics",
+   "level": "beginner",
+   "equipment": "bodyweight",
+   "steps_fa": [
+    "به پشت بخوابید؛ دست‌ها رو به سقف و زانوها بالای لگن باشند.",
+    "گودی کمر را به زمین فشار دهید.",
+    "یک دست را به پشت سر و پای مخالف را به سمت زمین پایین ببرید.",
+    "پیش از آنکه کمر از زمین جدا شود متوقف شوید و به حالت اول برگردید.",
+    "در هر تکرار، سمت را عوض کنید."
+   ],
+   "steps_en": [
+    "Lie on your back with your arms up and your knees over your hips.",
+    "Press your lower back into the floor.",
+    "Lower one arm overhead and the opposite leg towards the floor.",
+    "Stop just before your back arches and come back to the start.",
+    "Alternate sides on every rep."
+   ],
+   "gifs": {
+    "female": "gifs/female/dead-bug.gif",
+    "male": "gifs/male/dead-bug.gif"
+   }
+  },
+  {
+   "id": "bird-dog",
+   "phase": 1,
+   "name_en": "Bird Dog",
+   "name_fa": "حرکت پرنده و سگ (Bird Dog)",
+   "kind": "calisthenics",
+   "level": "beginner",
+   "equipment": "bodyweight",
+   "steps_fa": [
+    "چهار دست و پا شوید؛ دست‌ها زیر شانه‌ها و زانوها زیر لگن باشند.",
+    "کمر را صاف و گردن را هم‌راستا با ستون فقرات نگه دارید.",
+    "یک دست را رو به جلو و پای مخالف را هم‌زمان به عقب دراز کنید.",
+    "یک ثانیه نگه دارید؛ لگن کج نشود.",
+    "به حالت چهار دست و پا برگردید و سمت را عوض کنید."
+   ],
+   "steps_en": [
+    "Get on all fours with your hands under your shoulders and knees under your hips.",
+    "Keep your back flat and your neck in line with your spine.",
+    "Reach one arm forward and the opposite leg back at the same time.",
+    "Hold for a second without letting your hips tilt.",
+    "Return to all fours and swap sides."
+   ],
+   "gifs": {
+    "female": "gifs/female/bird-dog.gif",
+    "male": "gifs/male/bird-dog.gif"
+   }
+  },
+  {
+   "id": "glute-bridge",
+   "phase": 1,
+   "name_en": "Glute Bridge",
+   "name_fa": "پل باسن",
+   "kind": "calisthenics",
+   "level": "beginner",
+   "equipment": "bodyweight",
+   "steps_fa": [
+    "به پشت بخوابید؛ زانوها خم و کف پاها روی زمین باشد.",
+    "دست‌ها را کنار بدن بگذارید، کف دست‌ها رو به زمین.",
+    "با فشار پاشنه‌ها، لگن را از زمین بلند کنید.",
+    "باسن را منقبض کنید تا بدن در یک خط صاف قرار بگیرد.",
+    "لگن را آرام و مهره به مهره پایین بیاورید."
+   ],
+   "steps_en": [
+    "Lie on your back with your knees bent and your feet flat on the floor.",
+    "Rest your arms at your sides with your palms down.",
+    "Push through your heels to lift your hips off the floor.",
+    "Squeeze your glutes until your body forms a straight line.",
+    "Lower your hips back down slowly, one vertebra at a time."
+   ],
+   "gifs": {
+    "female": "gifs/female/glute-bridge.gif",
+    "male": "gifs/male/glute-bridge.gif"
+   }
+  },
+  {
+   "id": "clamshell",
+   "phase": 1,
+   "name_en": "Clamshell",
+   "name_fa": "حرکت صدف",
+   "kind": "calisthenics",
+   "level": "beginner",
+   "equipment": "bodyweight",
+   "steps_fa": [
+    "به پهلو بخوابید؛ زانوها خم و پاها روی هم باشند.",
+    "سر را روی دست پایینی بگذارید و لگن را ثابت نگه دارید.",
+    "در حالی که کف پاها به هم چسبیده، زانوی بالایی را رو به سقف باز کنید.",
+    "پیش از آنکه لگن به عقب بچرخد متوقف شوید.",
+    "زانو را آرام ببندید و تکرار کنید."
+   ],
+   "steps_en": [
+    "Lie on your side with your knees bent and your feet stacked.",
+    "Rest your head on your bottom arm and keep your hips still.",
+    "Open the top knee towards the ceiling, keeping your feet together.",
+    "Stop before your hips start to roll back.",
+    "Close the knee slowly and repeat."
+   ],
+   "gifs": {
+    "female": "gifs/female/clamshell.gif",
+    "male": "gifs/male/clamshell.gif"
+   }
+  },
+  {
+   "id": "kneeling-hip-flexor-stretch",
+   "phase": 1,
+   "name_en": "Kneeling Hip Flexor Stretch",
+   "name_fa": "کشش خم‌کننده‌ی ران در حالت زانو زده",
+   "kind": "stretch",
+   "level": "beginner",
+   "equipment": "bodyweight",
+   "steps_fa": [
+    "روی یک زانو بنشینید و کف پای دیگر را جلوی خود روی زمین بگذارید.",
+    "لگن را به زیر بدن بچرخانید تا گودی کمر صاف شود.",
+    "لگن را جلو ببرید تا کشش را در جلوی رانِ پای عقبی حس کنید.",
+    "سینه را بالا و شانه‌ها را رها نگه دارید.",
+    "نگه دارید، سپس سمت را عوض کنید."
+   ],
+   "steps_en": [
+    "Kneel on one knee with the other foot flat in front of you.",
+    "Tuck your hips under so your lower back flattens.",
+    "Push your hips forward until you feel the front of the back thigh stretch.",
+    "Keep your chest tall and your shoulders relaxed.",
+    "Hold, then swap sides."
+   ],
+   "gifs": {
+    "female": "gifs/female/kneeling-hip-flexor-stretch.gif",
+    "male": "gifs/male/kneeling-hip-flexor-stretch.gif"
+   }
+  },
+  {
+   "id": "hamstring-stretch",
+   "phase": 1,
+   "name_en": "Hamstring Stretch",
+   "name_fa": "کشش پشت ران (همسترینگ)",
+   "kind": "stretch",
+   "level": "beginner",
+   "equipment": "bodyweight",
+   "steps_fa": [
+    "روی زمین بنشینید؛ یک پا صاف و پای دیگر به داخل خم باشد.",
+    "کمر را کشیده نگه دارید و آن را گرد نکنید.",
+    "از مفصل ران روی پای صاف خم شوید.",
+    "دست را به سمت پا ببرید تا کشش پشت ران را حس کنید.",
+    "کشش را نگه دارید، سپس پا را عوض کنید."
+   ],
+   "steps_en": [
+    "Sit on the floor with one leg straight and the other tucked in.",
+    "Keep your back long instead of rounding it.",
+    "Hinge forward over the straight leg.",
+    "Reach towards your foot until you feel the hamstring pull.",
+    "Hold the stretch, then change legs."
+   ],
+   "gifs": {
+    "female": "gifs/female/hamstring-stretch.gif",
+    "male": "gifs/male/hamstring-stretch.gif"
+   }
+  },
+  {
+   "id": "standing-quad-stretch",
+   "phase": 1,
+   "name_en": "Standing Quad Stretch",
+   "name_fa": "کشش جلوی ران ایستاده",
+   "kind": "stretch",
+   "level": "beginner",
+   "equipment": "bodyweight",
+   "steps_fa": [
+    "صاف بایستید و اگر برای تعادل لازم است، با یک دست دیوار را بگیرید.",
+    "یک زانو را خم کنید و مچ همان پا را از پشت بگیرید.",
+    "پاشنه را به سمت باسن بکشید.",
+    "زانوها را کنار هم و لگن را به داخل جمع نگه دارید.",
+    "نگه دارید، سپس پا را عوض کنید."
+   ],
+   "steps_en": [
+    "Stand tall and hold a wall with one hand if you need balance.",
+    "Bend one knee and grab that ankle behind you.",
+    "Pull your heel towards your glute.",
+    "Keep your knees together and your hips tucked under.",
+    "Hold, then swap to the other leg."
+   ],
+   "gifs": {
+    "female": "gifs/female/standing-quad-stretch.gif",
+    "male": "gifs/male/standing-quad-stretch.gif"
+   }
+  },
+  {
+   "id": "side-lying-leg-raise",
+   "phase": 1,
+   "name_en": "Side-Lying Leg Raise",
+   "name_fa": "بالا بردن پا در حالت پهلو",
+   "kind": "calisthenics",
+   "level": "beginner",
+   "equipment": "bodyweight",
+   "steps_fa": [
+    "به پهلو بخوابید؛ پاها صاف و روی هم باشند.",
+    "سر را با دست پایینی نگه دارید.",
+    "پای بالایی را رو به سقف بلند کنید.",
+    "پنجه‌ی پا رو به جلو باشد، نه رو به بالا.",
+    "پا را آرام پایین بیاورید بدون اینکه آن را روی پای دیگر رها کنید."
+   ],
+   "steps_en": [
+    "Lie on your side with your legs stacked and straight.",
+    "Support your head with your bottom arm.",
+    "Lift the top leg towards the ceiling.",
+    "Keep your toes pointing forward, not up.",
+    "Lower the leg slowly without letting it rest."
+   ],
+   "gifs": {
+    "female": "gifs/female/side-lying-leg-raise.gif",
+    "male": "gifs/male/side-lying-leg-raise.gif"
+   }
+  },
+  {
+   "id": "plank-hold",
+   "phase": 2,
+   "name_en": "Plank",
+   "name_fa": "پلانک",
+   "kind": "calisthenics",
+   "level": "beginner",
+   "equipment": "bodyweight",
+   "steps_fa": [
+    "ساعدها را روی زمین بگذارید؛ آرنج‌ها زیر شانه‌ها باشند.",
+    "پاها را عقب ببرید تا بدن از سر تا پاشنه یک خط صاف شود.",
+    "باسن و شکم را منقبض کنید.",
+    "لگن را تراز نگه دارید؛ نه پایین بیفتد و نه بالا برود.",
+    "آرام نفس بکشید و تا پایان زمان تعیین‌شده نگه دارید."
+   ],
+   "steps_en": [
+    "Set your forearms on the floor, elbows under your shoulders.",
+    "Step your feet back until your body is one straight line from head to heels.",
+    "Squeeze your glutes and brace your abs.",
+    "Keep your hips level, neither sagging nor piked up.",
+    "Breathe steadily and hold for the time you set."
+   ],
+   "gifs": {
+    "female": "gifs/female/plank-hold.gif",
+    "male": "gifs/male/plank-hold.gif"
+   }
+  },
+  {
+   "id": "side-plank-hold",
+   "phase": 2,
+   "name_en": "Side Plank",
+   "name_fa": "پلانک پهلو",
+   "kind": "calisthenics",
+   "level": "beginner",
+   "equipment": "bodyweight",
+   "steps_fa": [
+    "به پهلو بخوابید؛ آرنج زیر شانه و پاها روی هم باشند.",
+    "لگن را بلند کنید تا بدن در یک خط صاف قرار بگیرد.",
+    "لگنِ بالایی را روی لگنِ پایینی نگه دارید و به جلو نچرخید.",
+    "با تنفس آرام نگه دارید، سپس سمت را عوض کنید."
+   ],
+   "steps_en": [
+    "Lie on your side with your elbow under your shoulder and your legs stacked.",
+    "Lift your hips until your body forms a straight line.",
+    "Keep your top hip stacked over the bottom one without rolling forward.",
+    "Hold, breathing steadily, then switch sides."
+   ],
+   "gifs": {
+    "female": "gifs/female/side-plank-hold.gif",
+    "male": "gifs/male/side-plank-hold.gif"
+   }
+  },
+  {
+   "id": "bear-plank",
+   "phase": 2,
+   "name_en": "Bear Plank",
+   "name_fa": "پلانک خرسی",
+   "kind": "calisthenics",
+   "level": "beginner",
+   "equipment": "bodyweight",
+   "steps_fa": [
+    "چهار دست و پا شوید؛ دست‌ها زیر شانه‌ها و زانوها زیر لگن باشند.",
+    "پنجه‌ها را روی زمین بگذارید و زانوها را چند سانتی‌متر بلند کنید.",
+    "کمر را صاف و شانه‌ها را بالای دست‌ها نگه دارید.",
+    "با دست‌ها زمین را فشار دهید و همین حالت را نگه دارید.",
+    "آرام نفس بکشید و نگذارید لگن بالا برود."
+   ],
+   "steps_en": [
+    "Get on all fours with your hands under your shoulders and knees under your hips.",
+    "Tuck your toes and lift your knees a couple of centimetres off the floor.",
+    "Keep your back flat and your shoulders over your hands.",
+    "Push the floor away and hold the position.",
+    "Breathe steadily and do not let your hips rise."
+   ],
+   "gifs": {
+    "female": "gifs/female/bear-plank.gif",
+    "male": "gifs/male/bear-plank.gif"
+   }
+  },
+  {
+   "id": "banded-dead-bug",
+   "phase": 2,
+   "name_en": "Banded Dead Bug",
+   "name_fa": "سوسک مرده با کش",
+   "kind": "strength",
+   "level": "beginner",
+   "equipment": "band",
+   "steps_fa": [
+    "کش را بالای سر خود به جایی محکم ببندید و به پشت بخوابید.",
+    "کش را با دست‌های صاف، بالای سینه نگه دارید.",
+    "زانوها را با زاویه‌ی ۹۰ درجه بالای لگن بیاورید.",
+    "در حالی که دست‌ها کش را نگه داشته‌اند، یک پا را به سمت زمین پایین ببرید.",
+    "پاها را عوض کنید و در تمام حرکت کمر را صاف روی زمین نگه دارید."
+   ],
+   "steps_en": [
+    "Anchor a band behind your head and lie on your back.",
+    "Hold the band with straight arms over your chest.",
+    "Lift your knees to ninety degrees over your hips.",
+    "Lower one leg towards the floor while your arms hold the band.",
+    "Swap legs and keep your lower back flat throughout."
+   ],
+   "gifs": {
+    "female": "gifs/female/banded-dead-bug.gif",
+    "male": "gifs/male/banded-dead-bug.gif"
+   }
+  },
+  {
+   "id": "banded-glute-bridge",
+   "phase": 2,
+   "name_en": "Banded Glute Bridge",
+   "name_fa": "پل باسن با کش",
+   "kind": "strength",
+   "level": "beginner",
+   "equipment": "band",
+   "steps_fa": [
+    "یک کش حلقه‌ای کوتاه را کمی بالاتر از زانوها بیندازید.",
+    "به پشت بخوابید؛ زانوها خم و کف پاها روی زمین باشد.",
+    "زانوها را در برابر مقاومت کش به بیرون فشار دهید.",
+    "با فشار پاشنه‌ها لگن را بلند کنید.",
+    "در بالا باسن را منقبض کنید و آرام پایین بیایید."
+   ],
+   "steps_en": [
+    "Loop a short band just above your knees.",
+    "Lie on your back with your knees bent and your feet flat.",
+    "Push your knees out against the band.",
+    "Drive through your heels to lift your hips.",
+    "Squeeze your glutes at the top and lower slowly."
+   ],
+   "gifs": {
+    "female": "gifs/female/banded-glute-bridge.gif",
+    "male": "gifs/male/banded-glute-bridge.gif"
+   }
+  },
+  {
+   "id": "banded-clamshell",
+   "phase": 2,
+   "name_en": "Banded Clamshell",
+   "name_fa": "حرکت صدف با کش",
+   "kind": "strength",
+   "level": "beginner",
+   "equipment": "band",
+   "steps_fa": [
+    "کش را بالای زانوها بیندازید و به پهلو بخوابید.",
+    "زانوها را خم کنید و پاها را روی هم بگذارید.",
+    "زانوی بالایی را در برابر کش باز کنید بدون اینکه لگن بچرخد.",
+    "یک ثانیه در بالا نگه دارید.",
+    "زانو را آرام ببندید و کشیدگی کش را حفظ کنید."
+   ],
+   "steps_en": [
+    "Loop a band above your knees and lie on your side.",
+    "Bend your knees and stack your feet.",
+    "Open the top knee against the band without rolling your hips.",
+    "Hold for a second at the top.",
+    "Close the knee slowly and keep the tension."
+   ],
+   "gifs": {
+    "female": "gifs/female/banded-clamshell.gif",
+    "male": "gifs/male/banded-clamshell.gif"
+   }
+  },
+  {
+   "id": "fire-hydrant",
+   "phase": 2,
+   "name_en": "Fire Hydrant",
+   "name_fa": "بالا بردن پا از پهلو در حالت چهار دست و پا",
+   "kind": "calisthenics",
+   "level": "beginner",
+   "equipment": "bodyweight",
+   "steps_fa": [
+    "چهار دست و پا شوید؛ زانوها زیر لگن باشند.",
+    "زانو را با زاویه‌ی ۹۰ درجه خم نگه دارید.",
+    "همان پا را از پهلو بلند کنید و از بدن دور کنید.",
+    "پیش از آنکه تنه به یک سمت خم شود متوقف شوید.",
+    "زانو را با کنترل پایین بیاورید."
+   ],
+   "steps_en": [
+    "Start on all fours with your knees under your hips.",
+    "Keep your knee bent at ninety degrees.",
+    "Lift that leg out to the side, away from your body.",
+    "Stop before your torso starts to lean over.",
+    "Lower the knee back down under control."
+   ],
+   "gifs": {
+    "female": "gifs/female/fire-hydrant.gif",
+    "male": "gifs/male/fire-hydrant.gif"
+   }
+  },
+  {
+   "id": "donkey-kick",
+   "phase": 2,
+   "name_en": "Donkey Kick",
+   "name_fa": "لگد به عقب (Donkey Kick)",
+   "kind": "calisthenics",
+   "level": "beginner",
+   "equipment": "bodyweight",
+   "steps_fa": [
+    "چهار دست و پا شوید؛ دست‌ها زیر شانه‌ها باشند.",
+    "کمر را صاف و عضلات مرکزی بدن را منقبض نگه دارید.",
+    "با زانوی خم، یک پاشنه را رو به سقف فشار دهید.",
+    "وقتی ران هم‌راستای بدن شد متوقف شوید.",
+    "زانو را پایین بیاورید بدون اینکه به زمین بخورد."
+   ],
+   "steps_en": [
+    "Get on all fours with your hands under your shoulders.",
+    "Keep your back flat and your core braced.",
+    "Push one heel up towards the ceiling with the knee still bent.",
+    "Stop when your thigh is level with your body.",
+    "Lower the knee back down without touching the floor."
+   ],
+   "gifs": {
+    "female": "gifs/female/donkey-kick.gif",
+    "male": "gifs/male/donkey-kick.gif"
+   }
+  },
+  {
+   "id": "frog-pump",
+   "phase": 2,
+   "name_en": "Frog Pump",
+   "name_fa": "پل قورباغه‌ای",
+   "kind": "calisthenics",
+   "level": "beginner",
+   "equipment": "bodyweight",
+   "steps_fa": [
+    "به پشت بخوابید و کف پاها را به هم بچسبانید.",
+    "بگذارید زانوها به طرفین باز شوند.",
+    "پاشنه‌ها را نزدیک بدن بیاورید.",
+    "با انقباض باسن، لگن را از زمین بلند کنید.",
+    "لگن را آرام پایین بیاورید و بدون مکث تکرار کنید."
+   ],
+   "steps_en": [
+    "Lie on your back and put the soles of your feet together.",
+    "Let your knees fall out to the sides.",
+    "Pull your heels in close to your body.",
+    "Squeeze your glutes to lift your hips off the floor.",
+    "Lower your hips slowly and repeat without resting."
+   ],
+   "gifs": {
+    "female": "gifs/female/frog-pump.gif",
+    "male": "gifs/male/frog-pump.gif"
+   }
+  },
+  {
+   "id": "og-pigeon-stretch",
+   "phase": 2,
+   "name_en": "Pigeon Stretch",
+   "name_fa": "کشش کبوتر",
+   "kind": "stretch",
+   "level": "beginner",
+   "equipment": "bodyweight",
+   "steps_fa": [
+    "روی دست‌ها و زانوها قرار بگیرید.",
+    "زانوی راست را جلو بیاورید و پشت مچ دست راست بگذارید؛ ساق به‌صورت مورب زیر بدن باشد.",
+    "پای چپ را صاف به عقب بکشید؛ روی پا رو به زمین باشد.",
+    "لگن را رو به جلو و تراز نگه دارید، سینه را روی پای جلویی پایین بیاورید و نگه دارید.",
+    "سمت را عوض کنید."
+   ],
+   "steps_en": [
+    "Start on your hands and knees.",
+    "Bring your right knee forward behind your right wrist, shin angled across your body.",
+    "Slide your left leg straight back, top of the foot on the floor.",
+    "Keep your hips square and lower your chest over your front leg. Hold.",
+    "Switch sides."
+   ],
+   "gifs": {
+    "female": "gifs/female/og-pigeon-stretch.gif",
+    "male": "gifs/male/og-pigeon-stretch.gif"
+   }
+  },
+  {
+   "id": "glute-bridge-march",
+   "phase": 3,
+   "name_en": "Glute Bridge March",
+   "name_fa": "پل باسن با قدم زدن",
+   "kind": "calisthenics",
+   "level": "intermediate",
+   "equipment": "bodyweight",
+   "steps_fa": [
+    "به پشت بخوابید و لگن را تا حالت پل بلند کنید.",
+    "لگن را تراز و دنده‌ها را پایین نگه دارید.",
+    "یک زانو را به سمت سینه بیاورید بدون اینکه لگن پایین بیفتد.",
+    "آن پا را زمین بگذارید و با پای دیگر تکرار کنید.",
+    "در حالی که پل را نگه داشته‌اید، پاها را یکی‌درمیان عوض کنید."
+   ],
+   "steps_en": [
+    "Lie on your back and lift your hips into a bridge position.",
+    "Hold your hips level and your ribs down.",
+    "Bring one knee up towards your chest without dropping your hips.",
+    "Put that foot back down and repeat with the other leg.",
+    "Keep alternating legs while you hold the bridge."
+   ],
+   "gifs": {
+    "female": "gifs/female/glute-bridge-march.gif",
+    "male": "gifs/male/glute-bridge-march.gif"
+   }
+  },
+  {
+   "id": "single-leg-glute-bridge",
+   "phase": 3,
+   "name_en": "Single-Leg Glute Bridge",
+   "name_fa": "پل باسن تک‌پا",
+   "kind": "calisthenics",
+   "level": "intermediate",
+   "equipment": "bodyweight",
+   "steps_fa": [
+    "به پشت بخوابید؛ یک زانو خم و کف همان پا روی زمین باشد.",
+    "پای دیگر را بلند کنید و صاف در هوا نگه دارید.",
+    "با فشار پاشنه‌ی روی زمین، لگن را بالا ببرید.",
+    "لگن را تراز نگه دارید و نگذارید یک طرف پایین بیفتد.",
+    "آرام پایین بیایید و همه‌ی تکرارها را انجام دهید، سپس پا را عوض کنید."
+   ],
+   "steps_en": [
+    "Lie on your back with one knee bent and that foot flat on the floor.",
+    "Lift the other leg and hold it straight in the air.",
+    "Push through the planted heel to raise your hips.",
+    "Keep your hips level, without letting one side drop.",
+    "Lower yourself slowly and finish all the reps before swapping legs."
+   ],
+   "gifs": {
+    "female": "gifs/female/single-leg-glute-bridge.gif",
+    "male": "gifs/male/single-leg-glute-bridge.gif"
+   }
+  },
+  {
+   "id": "RqOtqD7",
+   "phase": 3,
+   "name_en": "Reverse Crunch",
+   "name_fa": "کرانچ معکوس",
+   "kind": "calisthenics",
+   "level": "beginner",
+   "equipment": "bodyweight",
+   "steps_fa": [
+    "به پشت بخوابید؛ دست‌ها کنار بدن و زانوها خم باشند.",
+    "پاها را از زمین بلند کنید تا ران‌ها عمود شوند.",
+    "لگن را از زمین جمع کنید و زانوها را به سمت سینه بیاورید.",
+    "در بالا مکث کنید و شکم را منقبض کنید.",
+    "لگن را آرام به زمین برگردانید."
+   ],
+   "steps_en": [
+    "Lie on your back with your arms at your sides and your knees bent.",
+    "Lift your feet off the floor until your thighs are vertical.",
+    "Curl your hips up off the floor, bringing your knees towards your chest.",
+    "Pause at the top and squeeze your abs.",
+    "Lower your hips slowly back to the floor."
+   ],
+   "gifs": {
+    "female": "gifs/female/RqOtqD7.gif",
+    "male": "gifs/male/RqOtqD7.gif"
+   }
+  },
+  {
+   "id": "plank-shoulder-tap",
+   "phase": 3,
+   "name_en": "Plank Shoulder Tap",
+   "name_fa": "پلانک با لمس شانه",
+   "kind": "calisthenics",
+   "level": "beginner",
+   "equipment": "bodyweight",
+   "steps_fa": [
+    "در حالت پلانک بلند (روی کف دست) قرار بگیرید؛ دست‌ها زیر شانه‌ها باشند.",
+    "برای تعادل، پاها را کمی بیشتر از عرض لگن باز کنید.",
+    "یک دست را بلند کنید و شانه‌ی مخالف را لمس کنید.",
+    "لگن را ثابت نگه دارید و به طرفین تاب ندهید.",
+    "دست را زمین بگذارید و با سمت دیگر تکرار کنید."
+   ],
+   "steps_en": [
+    "Get into a high plank with your hands under your shoulders.",
+    "Set your feet a little wider than your hips for balance.",
+    "Lift one hand and tap the opposite shoulder.",
+    "Keep your hips still, without rocking side to side.",
+    "Put the hand down and repeat with the other side."
+   ],
+   "gifs": {
+    "female": "gifs/female/plank-shoulder-tap.gif",
+    "male": "gifs/male/plank-shoulder-tap.gif"
+   }
+  },
+  {
+   "id": "banded-pallof-press",
+   "phase": 3,
+   "name_en": "Banded Pallof Press",
+   "name_fa": "پرس پالوف با کش",
+   "kind": "strength",
+   "level": "beginner",
+   "equipment": "band",
+   "steps_fa": [
+    "کش را در ارتفاع سینه ببندید و از پهلو کنار آن بایستید.",
+    "کش را با هر دو دست روی جناغ سینه نگه دارید.",
+    "فاصله بگیرید تا کش با قدرت شما را به پهلو بکشد.",
+    "دست‌ها را مستقیم رو به جلو ببرید بدون اینکه بدن بچرخد.",
+    "دست‌ها را به سینه برگردانید و لگن را ثابت نگه دارید."
+   ],
+   "steps_en": [
+    "Anchor a band at chest height and stand side-on to it.",
+    "Hold the band with both hands against your sternum.",
+    "Step away until the band pulls hard to the side.",
+    "Press your hands straight forward without rotating.",
+    "Bring them back to your chest and keep your hips still."
+   ],
+   "gifs": {
+    "female": "gifs/female/banded-pallof-press.gif",
+    "male": "gifs/male/banded-pallof-press.gif"
+   }
+  },
+  {
+   "id": "banded-lateral-walk",
+   "phase": 3,
+   "name_en": "Banded Lateral Walk",
+   "name_fa": "راه رفتن به پهلو با کش",
+   "kind": "strength",
+   "level": "beginner",
+   "equipment": "band",
+   "steps_fa": [
+    "کش را دور پاها، کمی بالاتر از زانو یا دور مچ‌ها بیندازید.",
+    "زانوها را کمی خم کنید و در برابر کش به بیرون فشار دهید.",
+    "به پهلو قدم بردارید و نگذارید پاها به هم برسند.",
+    "چند قدم در یک جهت بروید.",
+    "برای کامل شدن ست، در جهت مخالف برگردید."
+   ],
+   "steps_en": [
+    "Put a band around your legs, just above the knees or at the ankles.",
+    "Bend your knees slightly and push them out against the band.",
+    "Step sideways without letting your feet come together.",
+    "Take several steps in one direction.",
+    "Walk back the other way to finish the set."
+   ],
+   "gifs": {
+    "female": "gifs/female/banded-lateral-walk.gif",
+    "male": "gifs/male/banded-lateral-walk.gif"
+   }
+  },
+  {
+   "id": "bodyweight-romanian-deadlift",
+   "phase": 3,
+   "name_en": "Bodyweight Romanian Deadlift",
+   "name_fa": "ددلیفت رومانیایی با وزن بدن",
+   "kind": "calisthenics",
+   "level": "beginner",
+   "equipment": "bodyweight",
+   "steps_fa": [
+    "صاف بایستید؛ پاها به عرض لگن و دست‌ها روی ران‌ها باشند.",
+    "زانوها را کمی خم و کمر را صاف نگه دارید.",
+    "لگن را عقب ببرید و دست‌ها را روی پاها به پایین سر دهید.",
+    "وقتی کشش را در پشت ران حس کردید متوقف شوید.",
+    "با انقباض باسن، لگن را جلو بیاورید و صاف بایستید."
+   ],
+   "steps_en": [
+    "Stand tall with your feet hip-width apart and your hands on your thighs.",
+    "Keep a soft bend in your knees and your back flat.",
+    "Push your hips back and slide your hands down your legs.",
+    "Stop when you feel a stretch along the back of your thighs.",
+    "Squeeze your glutes to bring your hips back under you."
+   ],
+   "gifs": {
+    "female": "gifs/female/bodyweight-romanian-deadlift.gif",
+    "male": "gifs/male/bodyweight-romanian-deadlift.gif"
+   }
+  },
+  {
+   "id": "banded-hip-thrust",
+   "phase": 3,
+   "name_en": "Banded Hip Thrust",
+   "name_fa": "هیپ تراست با کش",
+   "kind": "strength",
+   "level": "beginner",
+   "equipment": "band",
+   "steps_fa": [
+    "بالای کمر را به نیمکت تکیه دهید و بنشینید؛ کش را روی لگن بیندازید.",
+    "دو سر کش را زیر پاها یا به پایه‌ی دستگاه محکم کنید.",
+    "لگن را در برابر کشش کش بالا ببرید.",
+    "وقتی بدن تراز شد باسن را منقبض کنید.",
+    "لگن را آرام پایین بیاورید و کشیدگی کش را حفظ کنید."
+   ],
+   "steps_en": [
+    "Sit with your upper back on a bench and a band around your hips.",
+    "Anchor both ends of the band under your feet or to the rack.",
+    "Push your hips up against the band's pull.",
+    "Squeeze your glutes when your body is level.",
+    "Lower your hips slowly without losing the tension."
+   ],
+   "gifs": {
+    "female": "gifs/female/banded-hip-thrust.gif",
+    "male": "gifs/male/banded-hip-thrust.gif"
+   }
+  }
+ ]
+}
