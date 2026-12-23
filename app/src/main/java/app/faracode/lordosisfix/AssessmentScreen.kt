@@ -41,7 +41,7 @@ private const val MIRROR_FEMALE = false
 private const val MIRROR_MALE = true
 @Composable
 fun AssessmentScreen(onNext: () -> Unit) {
-    var gender by rememberSaveable { mutableStateOf("female") }
+    var gender by rememberGender()
     var femaleX by rememberSaveable { mutableFloatStateOf(FEMALE_X) }
     var maleX by rememberSaveable { mutableFloatStateOf(MALE_X) }
     var ratio by rememberSaveable { mutableFloatStateOf(RATIO) }

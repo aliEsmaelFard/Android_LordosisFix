@@ -14,19 +14,15 @@ import app.faracode.lordosisfix.ui.theme.*
 import org.json.JSONObject
 
 data class Exercise(val id: String, val name: String, val phase: Int, val steps: List<String>)
-
 fun loadExercises(context: Context): List<Exercise> {
-    fun read(file: String) = JSONObject(context.assets.open(file).bufferedReader().use { it.readText() })
-    val fa = read("exercises_fa.json")
-    val list = read("lordosis_exercises_v2.json").getJSONArray("exercises")
+    val text = context.assets.open("exercises.json").bufferedReader().use { it.readText() }
+    val list = JSONObject(text).getJSONArray("exercises")
     return List(list.length()) { i ->
         val e = list.getJSONObject(i)
-        val id = e.getString("id")
-        val t = fa.optJSONObject(id) // اگر ترجمه نبود، متن انگلیسی
-        val steps = (t ?: e).getJSONArray("steps")
+        val steps = e.getJSONArray("steps_fa")
         Exercise(
-            id = id,
-            name = (t ?: e).getString("name"),
+            id = e.getString("id"),
+            name = e.getString("name_fa"),
             phase = e.getInt("phase"),
             steps = List(steps.length()) { steps.getString(it) }
         )

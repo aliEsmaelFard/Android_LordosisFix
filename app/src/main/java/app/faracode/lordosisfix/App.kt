@@ -50,9 +50,7 @@ fun App() {
                 composable("progress") { Screen("پیشرفت") }
                 composable("account") { Screen("حساب") }
                 composable("workout") {
-                    Screen("اجرای تمرین", "پایان" to {
-                        nav.navigate("done") { popUpTo("home") }
-                    })
+                    WorkoutScreen(onDone = { nav.navigate("done") { popUpTo("home") } })
                 }
                 composable("done") {
                     Screen("پایان جلسه", "برگشت به خانه" to { nav.popBackStack("home", false) })
