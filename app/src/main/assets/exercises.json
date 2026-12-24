@@ -754,6 +754,242 @@
     "female": "gifs/female/banded-hip-thrust.gif",
     "male": "gifs/male/banded-hip-thrust.gif"
    }
+  },
+  {
+   "id": "og-kneeling-lat-stretch",
+   "name_en": "Kneeling Lat Stretch",
+   "name_fa": "کشش پشتی بزرگ روی زانو",
+   "phase": 1,
+   "steps_en": [
+    "Kneel in front of a bench or chair.",
+    "Rest your elbows on it, hands together, upper arms shoulder-width apart.",
+    "Sit your hips back towards your heels and let your chest sink towards the floor.",
+    "Hold and breathe; you should feel it along the sides of your back."
+   ],
+   "steps_fa": [
+    "جلوی نیمکت یا صندلی زانو بزنید.",
+    "آرنج‌ها را به اندازه‌ی عرض شانه روی آن بگذارید و دست‌ها را به هم برسانید.",
+    "باسن را به سمت پاشنه‌ها ببرید و سینه را پایین بدهید، بدون اینکه کمر زیاد قوس بگیرد.",
+    "بمانید و نفس بکشید؛ کشش را در دو طرف پشت حس می‌کنید."
+   ]
+  },
+  {
+   "id": "butterfly-stretch",
+   "name_en": "Butterfly Stretch",
+   "name_fa": "کشش پروانه",
+   "phase": 1,
+   "steps_en": [
+    "Sit on the floor and bring the soles of your feet together.",
+    "Pull your heels in towards your body.",
+    "Hold your feet with both hands and sit up tall.",
+    "Let your knees fall out towards the floor.",
+    "Lean forward gently and hold the stretch."
+   ],
+   "steps_fa": [
+    "بنشینید و کف دو پا را به هم بچسبانید.",
+    "پاشنه‌ها را به بدن نزدیک کنید.",
+    "پاها را با دو دست بگیرید و صاف بنشینید.",
+    "بگذارید زانوها به سمت زمین باز شوند.",
+    "کمی به جلو خم شوید و بمانید."
+   ]
+  },
+  {
+   "id": "og-90-90-hip-switch",
+   "name_en": "90/90 Hip Switch",
+   "name_fa": "تعویض لگن ۹۰/۹۰",
+   "phase": 2,
+   "steps_en": [
+    "Sit on the floor with both knees bent 90 degrees, one leg in front of you and one to the side.",
+    "Sit tall with your hands behind you for support.",
+    "Lift both knees and rotate them to the other side, ending in the mirror position.",
+    "Keep your chest up the whole time.",
+    "Each switch is one rep."
+   ],
+   "steps_fa": [
+    "بنشینید و هر دو زانو را ۹۰ درجه خم کنید؛ یک پا جلو و یک پا به پهلو.",
+    "صاف بنشینید و برای تکیه دست‌ها را پشت بگذارید.",
+    "زانوها را بلند کنید و به سمت دیگر بچرخانید تا حالت قرینه شود.",
+    "سینه را تمام مدت بالا نگه دارید.",
+    "هر بار تعویض یک تکرار است."
+   ]
+  },
+  {
+   "id": "og-frog-stretch",
+   "name_en": "Frog Stretch",
+   "name_fa": "کشش قورباغه",
+   "phase": 2,
+   "steps_en": [
+    "Start on your hands and knees on a soft mat.",
+    "Slide your knees out wide, keeping your ankles in line with your knees and your feet turned out.",
+    "Lower onto your forearms.",
+    "Gently push your hips back until you feel a stretch along your inner thighs, and hold.",
+    "Come out slowly by walking your knees back in."
+   ],
+   "steps_fa": [
+    "روی تشک نرم چهار دست و پا شوید.",
+    "زانوها را باز کنید؛ مچ پاها هم‌راستای زانو و پنجه‌ها رو به بیرون.",
+    "روی ساعدها پایین بیایید.",
+    "لگن را آرام عقب ببرید تا داخل ران‌ها کشیده شود و بمانید.",
+    "با جمع کردن تدریجی زانوها آرام خارج شوید."
+   ]
+  },
+  {
+   "id": "og-seated-spinal-twist",
+   "name_en": "Seated Spinal Twist",
+   "name_fa": "چرخش نشسته‌ی ستون فقرات",
+   "phase": 2,
+   "steps_en": [
+    "Sit tall with both legs straight.",
+    "Bend your right knee and cross your right foot over your left leg.",
+    "Hug your right knee with your left arm and place your right hand behind you.",
+    "Sit tall and turn your chest to the right, looking over your shoulder. Hold.",
+    "Switch sides."
+   ],
+   "steps_fa": [
+    "صاف بنشینید و هر دو پا را دراز کنید.",
+    "زانوی راست را خم کنید و پای راست را از روی پای چپ رد کنید.",
+    "زانوی راست را با دست چپ بغل کنید و دست راست را پشت بگذارید.",
+    "قد بکشید، سینه را به راست بچرخانید، از روی شانه نگاه کنید و بمانید.",
+    "سمت را عوض کنید."
+   ]
+  },
+  {
+   "id": "c8f5cSY",
+   "name_en": "Side Lying Hip Abduction",
+   "name_fa": "دور کردن ران به پهلو",
+   "phase": 2,
+   "steps_en": [
+    "Lie on your side with your legs straight and stacked on top of each other.",
+    "Place your bottom arm under your head for support.",
+    "Squeeze the side of your glutes and lift your top leg as high as you can without rotating your hips or leaning backward.",
+    "Pause for a moment at the top, then slowly lower your leg back down to the starting position.",
+    "Repeat for the desired number of repetitions, then switch sides."
+   ],
+   "steps_fa": [
+    "به پهلو بخوابید؛ پاها صاف و روی هم.",
+    "دست پایینی را زیر سر بگذارید.",
+    "با انقباض کنار باسن، پای بالایی را بدون چرخش لگن بالا ببرید.",
+    "کمی در بالا مکث کنید و آرام پایین بیاورید.",
+    "تکرارها را کامل کنید و سمت را عوض کنید."
+   ]
+  },
+  {
+   "id": "og-side-lying-hip-adduction",
+   "name_en": "Side-Lying Hip Adduction",
+   "name_fa": "نزدیک کردن ران به پهلو",
+   "phase": 2,
+   "steps_en": [
+    "Lie on your side, propped on your forearm.",
+    "Bend your top leg and put that foot on the floor in front of your bottom knee.",
+    "Keep your bottom leg straight and lift it off the floor as high as you can.",
+    "Pause, then lower slowly. Do all reps, then switch sides."
+   ],
+   "steps_fa": [
+    "به پهلو بخوابید و روی ساعد تکیه کنید.",
+    "زانوی بالایی را خم کنید و کف پا را جلوی زانوی پایینی بگذارید.",
+    "پای پایینی را صاف تا جای ممکن از زمین بلند کنید.",
+    "مکث کنید و آرام پایین بیاورید؛ سپس سمت را عوض کنید."
+   ]
+  },
+  {
+   "id": "wall-sit",
+   "name_en": "Wall Sit",
+   "name_fa": "نشستن کنار دیوار",
+   "phase": 2,
+   "steps_en": [
+    "Stand with your back flat against a wall and your feet a step forward.",
+    "Slide down until your knees are bent at ninety degrees.",
+    "Keep your knees over your ankles and your back on the wall.",
+    "Rest your hands on your thighs or hold them out in front.",
+    "Hold the position until your legs give in."
+   ],
+   "steps_fa": [
+    "کمر را صاف به دیوار بچسبانید و پاها را یک قدم جلو بگذارید.",
+    "سر بخورید تا زانوها ۹۰ درجه خم شوند.",
+    "زانوها بالای مچ پا و کمر چسبیده به دیوار بماند.",
+    "دست‌ها را روی ران بگذارید یا جلو نگه دارید.",
+    "تا پایان زمان بمانید."
+   ]
+  },
+  {
+   "id": "assisted-squat",
+   "name_en": "Assisted Squat",
+   "name_fa": "اسکوات با کمک",
+   "phase": 2,
+   "steps_en": [
+    "Hold a door frame, a pole or a suspension strap at arm length.",
+    "Stand with your feet a little wider than your shoulders.",
+    "Sit back and down, using your hands only as much as you need.",
+    "Go as deep as you can while keeping your heels on the floor.",
+    "Drive through your whole foot to stand back up."
+   ],
+   "steps_fa": [
+    "چارچوب در یا میله‌ای محکم را با دست کشیده بگیرید.",
+    "پاها کمی بیشتر از عرض شانه باز باشد.",
+    "به عقب و پایین بنشینید و فقط به اندازه‌ی نیاز از دست کمک بگیرید.",
+    "تا جایی پایین بروید که پاشنه‌ها روی زمین بماند.",
+    "با فشار کل کف پا بلند شوید."
+   ]
+  },
+  {
+   "id": "worlds-greatest-stretch",
+   "name_en": "World's Greatest Stretch",
+   "name_fa": "کشش جامع لانج با چرخش",
+   "phase": 3,
+   "steps_en": [
+    "Step one foot forward into a deep lunge.",
+    "Put both hands on the floor inside the front foot.",
+    "Drop your back hip towards the ground.",
+    "Open your chest and reach the inside arm up to the ceiling.",
+    "Come back down, swap legs and repeat."
+   ],
+   "steps_fa": [
+    "یک پا را جلو ببرید و وارد لانج عمیق شوید.",
+    "هر دو دست را داخل پای جلویی روی زمین بگذارید.",
+    "لگن پای عقب را به سمت زمین پایین بدهید.",
+    "سینه را باز کنید و دست داخلی را به سمت سقف ببرید.",
+    "برگردید، پا را عوض کنید و تکرار کنید."
+   ]
+  },
+  {
+   "id": "side-plank-hip-dip",
+   "name_en": "Side Plank Hip Dip",
+   "name_fa": "پلانک پهلو با پایین آوردن لگن",
+   "phase": 3,
+   "steps_en": [
+    "Get into a side plank on your forearm with your feet stacked.",
+    "Line up your elbow under your shoulder.",
+    "Lower your hip towards the floor without touching it.",
+    "Drive your hip back up until your body is straight again.",
+    "Finish the reps on one side before swapping."
+   ],
+   "steps_fa": [
+    "روی ساعد به حالت پلانک پهلو بروید و پاها را روی هم بگذارید.",
+    "آرنج زیر شانه باشد.",
+    "لگن را تا نزدیک زمین پایین ببرید بدون اینکه لمس کند.",
+    "لگن را بالا بیاورید تا بدن صاف شود.",
+    "تکرارهای یک سمت را کامل و سپس عوض کنید."
+   ]
+  },
+  {
+   "id": "og-reverse-lunge",
+   "name_en": "Bodyweight Reverse Lunge",
+   "name_fa": "لانج رو به عقب",
+   "phase": 3,
+   "steps_en": [
+    "Stand tall with your hands on your hips.",
+    "Step one foot back and lower until both knees are bent about 90 degrees.",
+    "Keep your front knee over your ankle and your torso upright.",
+    "Push through the front heel to return to standing.",
+    "Alternate legs; each leg is one rep."
+   ],
+   "steps_fa": [
+    "صاف بایستید و دست‌ها را به کمر بزنید.",
+    "یک پا را عقب ببرید تا هر دو زانو حدود ۹۰ درجه خم شوند.",
+    "زانوی جلو بالای مچ و بالاتنه صاف باشد.",
+    "با فشار پاشنه‌ی جلو به حالت ایستاده برگردید.",
+    "پاها را یکی در میان عوض کنید؛ هر پا یک تکرار."
+   ]
   }
  ]
 }

@@ -23,6 +23,7 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.text.style.TextAlign
 import app.faracode.lordosisfix.ui.theme.*
 import coil.compose.AsyncImage
 import coil.decode.BitmapFactoryDecoder
@@ -30,216 +31,113 @@ import coil.decode.ImageDecoderDecoder
 import coil.request.CachePolicy
 import coil.request.ImageRequest
 
-// حالت تنظیم: بعد از پیدا کردن مقدارها false کنید
-private const val ADJUST_MODE = false
-
 // جابه‌جایی افقی تصویر: 1 یعنی تا آخر به راست، -1 تا آخر به چپ
-private const val FEMALE_X = 0.07f
-private const val MALE_X = -0.24f
-private const val RATIO = 0.65f // عرض به ارتفاع؛ کمتر یعنی بلندتر
+private const val FEMALE_X = -.4f
+private const val MALE_X = .2f
+// اندازه‌ی GIF: عرض تقسیم بر ارتفاع. کمتر = بلندتر (و کناره‌ها بیشتر بریده می‌شود)
+private const val RATIO = 0.5f
 private const val MIRROR_FEMALE = false
 private const val MIRROR_MALE = true
+
 @Composable
 fun AssessmentScreen(onNext: () -> Unit) {
     var gender by rememberGender()
-    var femaleX by rememberSaveable { mutableFloatStateOf(FEMALE_X) }
-    var maleX by rememberSaveable { mutableFloatStateOf(MALE_X) }
-    var ratio by rememberSaveable { mutableFloatStateOf(RATIO) }
 
-    Column(
-        Modifier
-            .fillMaxSize()
-            .padding(vertical = 20.dp, horizontal = 8.dp)
-    ) {
+    Column(Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 12.dp)) {
 
-        // محتوای قابل اسکرول
+
         Column(
-            Modifier
-                .weight(1f)
-                .verticalScroll(rememberScrollState())
+            Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            Text(
-                "مدل تمرین را انتخاب کنید",
-                style = MaterialTheme.typography.titleLarge
-            )
+            Spacer(Modifier.height(8.dp))
+            Text("مربی خود را انتخاب کنید", style = MaterialTheme.typography.headlineMedium)
 
-            Spacer(Modifier.height(16.dp))
 
-            CompositionLocalProvider(
-                LocalLayoutDirection provides LayoutDirection.Ltr
-            ) {
-                Column {
-                    Row(
-                        Modifier
-                            .fillMaxWidth()
-                            .height(IntrinsicSize.Min)
-                            .clip(RoundedCornerShape(16.dp))
-                            .background(Color.Black)
-                    ) {
-                        ModelImage(
-                            "female",
-                            gender == "female",
-                            MIRROR_FEMALE,
-                            femaleX,
-                            ratio,
-                            Modifier.weight(1f)
-                        ) {
-                            gender = "female"
-                        }
-
-                        ModelImage(
-                            "male",
-                            gender == "male",
-                            MIRROR_MALE,
-                            maleX,
-                            ratio,
-                            Modifier.weight(1f)
-                        ) {
-                            gender = "male"
-                        }
-                    }
-
-                    Row(Modifier.fillMaxWidth()) {
-                        Choice(
-                            "زن",
-                            gender == "female",
-                            Modifier.weight(1f)
-                        ) {
-                            gender = "female"
-                        }
-
-                        Choice(
-                            "مرد",
-                            gender == "male",
-                            Modifier.weight(1f)
-                        ) {
-                            gender = "male"
-                        }
-                    }
-
-                    if (ADJUST_MODE) {
-                        Adjust("FEMALE_X", femaleX, -1f..1f) {
-                            femaleX = it
-                        }
-
-                        Adjust("MALE_X", maleX, -1f..1f) {
-                            maleX = it
-                        }
-
-                        Adjust("RATIO", ratio, 0.4f..1f) {
-                            ratio = it
-                        }
-                    }
+            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                Row(
+                    Modifier.fillMaxWidth().height(IntrinsicSize.Min)
+                        .clip(RoundedCornerShape(20.dp)).background(Color.Black)
+                ) {
+                    ModelImage("female", gender == "female", MIRROR_FEMALE, FEMALE_X, RATIO,
+                        Modifier.weight(1f)) { gender = "female" }
+                    ModelImage("male", gender == "male", MIRROR_MALE, MALE_X, RATIO,
+                        Modifier.weight(1f)) { gender = "male" }
                 }
             }
 
-            Spacer(Modifier.height(16.dp))
+            // دکمه‌های انتخاب؛ در راست‌به‌چپ اولی سمت راست است
+            Row(
+                Modifier.fillMaxWidth().background(CardColor, RoundedCornerShape(50)).padding(4.dp)
+            ) {
+                Choice("مرد", gender == "male", Modifier.weight(1f)) { gender = "male" }
+                Choice("زن", gender == "female", Modifier.weight(1f)) { gender = "female" }
+            }
+
+            Text("هر وقت خواستید می‌توانید مدل را عوض کنید.",
+                color = TextSub, style = MaterialTheme.typography.bodySmall,
+                textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
         }
 
-        // دکمه ثابت پایین صفحه
+        val shape = RoundedCornerShape(20.dp)
         Button(
             onClick = onNext,
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 12.dp)
-                .height(56.dp)
-        ) {
-            Text("ساخت برنامه")
-        }
+            shape = shape,
+            colors = ButtonDefaults.buttonColors(containerColor = Color.Transparent, contentColor = OnButton),
+            modifier = Modifier.fillMaxWidth().height(60.dp).background(ButtonGradient, shape)
+        ) { Text("ادامه", style = MaterialTheme.typography.titleLarge) }
     }
 }
 
 @Composable
-private fun Adjust(name: String, value: Float, range: ClosedFloatingPointRange<Float>, onChange: (Float) -> Unit) {
-    Text("$name = ${"%.2f".format(java.util.Locale.US, value)}")
-    Slider(value = value, onValueChange = onChange, valueRange = range)
-}
-@Composable
 private fun ModelImage(
-    name: String,
-    selected: Boolean,
-    mirror: Boolean,
-    x: Float,
-    ratio: Float,
-    modifier: Modifier,
-    onClick: () -> Unit
+    name: String, selected: Boolean, mirror: Boolean, x: Float, ratio: Float,
+    modifier: Modifier, onClick: () -> Unit
 ) {
     val context = LocalContext.current
-
     val request = remember(selected) {
         ImageRequest.Builder(context)
             .data("file:///android_asset/gifs/models/$name.webp")
             .apply {
-                if (selected && Build.VERSION.SDK_INT >= 28) {
-                    decoderFactory(ImageDecoderDecoder.Factory())
-                } else {
-                    decoderFactory(BitmapFactoryDecoder.Factory())
-                }
+                if (selected && Build.VERSION.SDK_INT >= 28) decoderFactory(ImageDecoderDecoder.Factory())
+                else decoderFactory(BitmapFactoryDecoder.Factory())
             }
             .memoryCachePolicy(CachePolicy.DISABLED)
             .build()
     }
-
-    // تعیین گوشه‌های گرد بر اساس نوع مدل
-    val shape = if (name == "female") {
-        RoundedCornerShape(
-            topStart = 16.dp,
-            bottomStart = 16.dp
-        )
-    } else {
-        RoundedCornerShape(
-            topEnd = 16.dp,
-            bottomEnd = 16.dp
-        )
-    }
-
     Box(
         modifier
             .aspectRatio(ratio)
-            .selectable(
-                selected = selected,
-                role = Role.RadioButton,
-                onClick = onClick
+            .then(
+                if (selected) Modifier.border(5.dp, ButtonGradient, RoundedCornerShape(14.dp))
+                else Modifier
             )
-            .clip(shape)
+            .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
     ) {
-        key(selected) {
-            AsyncImage(
-                model = request,
-                contentDescription = name,
-                contentScale = ContentScale.Crop,
-                alignment = BiasAlignment(if (mirror) x else -x, 0f),
-                modifier = Modifier
-                    .matchParentSize()
-                    .graphicsLayer { scaleX = if (mirror) -1f else 1f }
-            )
-        }
-
-        // نمایش کادر انتخاب بدون تغییر اندازه تصویر
-        if (selected) {
-            Box(
-                modifier = Modifier
-                    .matchParentSize()
-                    .border(
-                        width = 4.dp,
-                        brush = ButtonGradient,
-                        shape = shape
-                    )
-            )
-        }
+        AsyncImage(
+            model = request,
+            contentDescription = name,
+            contentScale = ContentScale.Crop,
+            // در تصویر آینه‌شده جهت برعکس می‌شود
+            alignment = BiasAlignment(if (mirror) x else -x, 0f),
+            modifier = Modifier.matchParentSize().padding(if (selected) 5.dp else 0.dp)
+                .clip(RoundedCornerShape(9.dp))
+                .graphicsLayer { scaleX = if (mirror) -1f else 1f }
+        )
     }
 }
 
 @Composable
 private fun Choice(label: String, selected: Boolean, modifier: Modifier, onClick: () -> Unit) {
-    Row(
-        modifier.selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
-            .padding(12.dp),
-        horizontalArrangement = Arrangement.Center,
-        verticalAlignment = Alignment.CenterVertically
+    val shape = RoundedCornerShape(50)
+    Box(
+        modifier.clip(shape)
+            .then(if (selected) Modifier.background(ButtonGradient) else Modifier)
+            .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
+            .padding(vertical = 12.dp),
+        contentAlignment = Alignment.Center
     ) {
-        RadioButton(selected = selected, onClick = null)
-        Spacer(Modifier.width(8.dp))
-        Text(label, color = TextMain)
+        Text(label, color = if (selected) OnButton else TextSub,
+            style = MaterialTheme.typography.titleMedium)
     }
 }
