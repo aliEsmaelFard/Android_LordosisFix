@@ -47,7 +47,7 @@ fun App() {
                 composable("welcome") { WelcomeScreen { nav.navigate("assessment") } }
                 page("assessment") { AssessmentScreen(onNext = { nav.navigate("plans") }) }
                 page("plans") { PlansScreen { finishOnboarding() } }
-                page("home") { Screen("امروز", "شروع تمرین" to { nav.navigate("workout") }) }
+                page("home") { HomeScreen(onStart = { nav.navigate("workout") }) }
                 page("plan") { PlanScreen(onBuy = { nav.navigate("purchase") }) }
                 page("purchase") { PlansScreen { nav.popBackStack() } }
                 page("progress") { Screen("پیشرفت") }

@@ -13,8 +13,15 @@ data class Step(
 private fun progress(context: Context) = context.getSharedPreferences("progress", Context.MODE_PRIVATE)
 fun completedSessions(context: Context) = progress(context).getInt("done", 0)
 fun completeSession(context: Context, number: Int) {
-    if (number > completedSessions(context)) progress(context).edit().putInt("done", number).apply()
+    val edit = progress(context).edit().putLong("lastDay", today())
+    if (number > completedSessions(context)) edit.putInt("done", number)
+    edit.apply()
 }
+private fun today(): Long {
+    val now = System.currentTimeMillis()
+    return (now + java.util.TimeZone.getDefault().getOffset(now)) / 86_400_000L
+}
+fun trainedToday(context: Context) = progress(context).getLong("lastDay", -1L) == today()
 
 private const val BRIDGE = "glute-bridge"
 private val timed = setOf("plank-hold", "side-plank-hold", "bear-plank", "wall-sit")

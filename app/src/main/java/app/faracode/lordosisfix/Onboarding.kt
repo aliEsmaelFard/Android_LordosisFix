@@ -1,16 +1,13 @@
 package app.faracode.lordosisfix
 
 import android.content.Context
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.layout.layout
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.foundation.Image
@@ -131,14 +128,16 @@ private data class Offer(
     val sessions: Int, val moves: Int, val accent: Color, val perks: List<String>
 )
 
+private val Green = Color(0xFF00A86B)
+
 // از ارزان به گران
 private val offers = listOf(
     Offer("مقدماتی", 1, PRICE_1, 12, 22, Sky, listOf(
         "آموزش کنترل صحیح لگن", "تقویت هدفمند شکم و باسن", "حرکات کششی عضلات ران")),
-    Offer("پیشرفته", 3, PRICE_3, 36, 34, Mint, listOf(
+    Offer("پیشرفته", 3, PRICE_3, 36, 34, Color(0xFFFF7A45), listOf(
         "برنامه‌ی سه‌مرحله‌ای: کنترل، قدرت، پایداری", "پلانک‌ها و تمرین‌های یک‌طرفه",
-        "افزایش تدریجی تکرار و زمان")),
-    Offer("حرفه‌ای", 6, PRICE_6, 78, 40, Warm, listOf(
+        "چینش هوشمندتر حرکات")),
+    Offer("حرفه‌ای", 6, PRICE_6, 78, 40, Color(0xFF3CC48F), listOf(
         "کامل‌ترین مجموعه‌ی حرکات", "دوره‌های موضوعی: مرکز بدن، باسن و تعادل",
         "تمرین‌های مقاومتی با کش ورزشی"))
 )
@@ -156,9 +155,6 @@ private fun Modifier.vertical() = layout { measurable, constraints ->
 fun PlansScreen(onFree: () -> Unit) {
     var choice by rememberSaveable { mutableIntStateOf(2) }
     var notice by remember { mutableStateOf(false) }
-    val shine by rememberInfiniteTransition(label = "shine").animateFloat(
-        -400f, 1400f, infiniteRepeatable(tween(2200, delayMillis = 600)), label = "x"
-    )
 
     val scroll = rememberScrollState()
 
@@ -177,23 +173,19 @@ fun PlansScreen(onFree: () -> Unit) {
         val shape = RoundedCornerShape(20.dp)
         Box(
             Modifier.padding(top = 10.dp).fillMaxWidth().height(60.dp).clip(shape)
-                .background(ButtonGradient)
-                .background(Brush.linearGradient(
-                    listOf(Color.Transparent, Color.White.copy(alpha = 0.55f), Color.Transparent),
-                    start = Offset(shine, 0f), end = Offset(shine + 250f, 120f)
-                ))
+                .background(Green)
                 .clickable { notice = true },
             contentAlignment = Alignment.Center
         ) {
-            Text("خرید اشتراک «${offers[choice].name}»", color = OnButton,
+            Text("خرید اشتراک «${offers[choice].name}»", color = Color.White,
                 style = MaterialTheme.typography.titleLarge)
         }
         OutlinedButton(
             onClick = onFree,
             shape = shape,
-            border = BorderStroke(1.5.dp, Mint),
+            border = BorderStroke(1.5.dp, Green),
             modifier = Modifier.padding(top = 10.dp).fillMaxWidth().height(52.dp)
-        ) { Text("شروع دوره‌ی رایگان  •  ۳ جلسه  •  ۱۶ حرکت") }
+        ) { Text("ادامه با دوره‌ی رایگان  •  ۳ جلسه  •  ۱۶ حرکت") }
     }
     if (notice) AlertDialog(
         onDismissRequest = { notice = false },
@@ -215,9 +207,9 @@ private fun PlanCard(offer: Offer, selected: Boolean, featured: Boolean, onClick
         ) {
             Column(Modifier.padding(14.dp)) {
                 if (featured) Text(
-                    "★ پیشنهاد ما", color = Color(0xFF2A1C00), style = MaterialTheme.typography.labelMedium,
-                    modifier = Modifier.align(Alignment.End).padding(bottom = 6.dp)
-                        .background(Warm, RoundedCornerShape(50)).padding(horizontal = 12.dp, vertical = 2.dp)
+                    "به‌صرفه‌ترین", color = Color.White, style = MaterialTheme.typography.labelMedium,
+                    modifier = Modifier.align(Alignment.Start).padding(bottom = 6.dp)
+                        .background(Green, RoundedCornerShape(50)).padding(horizontal = 12.dp, vertical = 2.dp)
                 )
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     // نشان مدت اشتراک
@@ -226,9 +218,9 @@ private fun PlanCard(offer: Offer, selected: Boolean, featured: Boolean, onClick
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.Center
                     ) {
-                        Text(toman(offer.months), color = OnButton, fontSize = 28.sp, lineHeight = 32.sp,
+                        Text(toman(offer.months), color = if (offer.accent.luminance() > 0.5f) OnButton else Color.White, fontSize = 28.sp, lineHeight = 32.sp,
                             fontWeight = FontWeight.Bold)
-                        Text("ماهه", color = OnButton, fontSize = 12.sp, lineHeight = 14.sp)
+                        Text("ماهه", color = if (offer.accent.luminance() > 0.5f) OnButton else Color.White, fontSize = 12.sp, lineHeight = 14.sp)
                     }
                     Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
                         Text(offer.name, style = MaterialTheme.typography.titleLarge)
@@ -237,7 +229,7 @@ private fun PlanCard(offer: Offer, selected: Boolean, featured: Boolean, onClick
                     }
                     // قیمت و «تومان» عمودی در سمت چپ آن
                     Text(if (offer.price == 0) "به‌زودی" else toman(offer.price),
-                        color = offer.accent, fontWeight = FontWeight.Bold,
+                        color = TextMain, fontWeight = FontWeight.Bold,
                         style = MaterialTheme.typography.headlineMedium)
                     if (offer.price > 0) Text("تومان", color = TextSub,
                         style = MaterialTheme.typography.labelSmall,
@@ -246,11 +238,11 @@ private fun PlanCard(offer: Offer, selected: Boolean, featured: Boolean, onClick
                 if (selected && offer.price > 0 && offer.months > 1) {
                     val saving = if (PRICE_1 > 0) 100 - offer.price * 100 / (PRICE_1 * offer.months) else 0
                     Row(Modifier.padding(top = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Text("ماهی ${toman(offer.price / offer.months)}", color = offer.accent,
+                        Text("ماهی ${toman((offer.price / offer.months + 999) / 1000 * 1000)}", color = offer.accent,
                             style = MaterialTheme.typography.titleMedium)
-                        Text("تومان", color = TextSub, style = MaterialTheme.typography.labelSmall,
+                        Text("تومان", color = TextSub, fontSize = 8.sp, lineHeight = 10.sp,
                             modifier = Modifier.padding(start = 2.dp).vertical())
-                        if (saving > 0) Text("${toman(saving)}٪ صرفه‌جویی", color = OnButton,
+                        if (saving > 0) Text("\u061C${toman(saving)}٪ صرفه‌جویی", color = if (offer.accent.luminance() > 0.5f) OnButton else Color.White,
                             style = MaterialTheme.typography.labelLarge,
                             modifier = Modifier.padding(start = 10.dp)
                                 .background(offer.accent, RoundedCornerShape(50))
@@ -262,7 +254,7 @@ private fun PlanCard(offer: Offer, selected: Boolean, featured: Boolean, onClick
                         Box(
                             Modifier.size(20.dp).background(offer.accent, CircleShape),
                             contentAlignment = Alignment.Center
-                        ) { Text("✓", color = OnButton, style = MaterialTheme.typography.labelSmall) }
+                        ) { Text("✓", color = Color.White, style = MaterialTheme.typography.labelSmall) }
                         Spacer(Modifier.width(10.dp))
                         Text(it, style = MaterialTheme.typography.bodyMedium)
                     }
