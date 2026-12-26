@@ -13,12 +13,22 @@ import androidx.compose.foundation.border
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.Canvas
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.StrokeCap
+import coil.compose.AsyncImage
 import app.faracode.lordosisfix.ui.theme.*
 
 private fun fa(n: Int) = n.toString().map { '۰' + (it - '0') }.joinToString("")
@@ -45,22 +55,21 @@ fun HomeScreen(onStart: () -> Unit) {
             Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(vertical = 16.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            Text("امروز", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
-            WeekCard(done, finished)
-            TotalCard(done)
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Box(Modifier.width(4.dp).height(30.dp).clip(CircleShape).background(Mint))
+                Text("امروز", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+            }
+            WeekCard()
 
             if (finished) {
                 Text("برنامه را کامل کردی. آفرین!", style = MaterialTheme.typography.titleLarge, color = Warm)
             } else {
-                Row(Modifier.fillMaxWidth().padding(top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        "حرکات", Modifier.weight(1f),
-                        style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold
-                    )
-                    Chip("${fa(minutes)} دقیقه")
-                    Spacer(Modifier.width(8.dp))
-                    Chip("${fa(moves.size)} حرکت")
+                Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Stat(fa(minutes), "دقیقه", Modifier.weight(1f))
+                    Box(Modifier.width(1.dp).height(36.dp).background(Color.White.copy(alpha = 0.12f)))
+                    Stat(fa(moves.size), "حرکت", Modifier.weight(1f))
                 }
+                Text("حرکات", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                 moves.forEach { id ->
                     val name = exercises.getValue(id).name
                     Row(
@@ -104,84 +113,109 @@ fun HomeScreen(onStart: () -> Unit) {
 }
 
 @Composable
-private fun WeekCard(done: Int, finished: Boolean) {
-    val week = done.coerceAtMost(TOTAL_SESSIONS - 1) / 3 + 1
-    val completed = if (finished) 3 else done % 3 // جلسه‌های تمام‌شده‌ی این هفته
-    val shape = RoundedCornerShape(24.dp)
-    Column(
-        Modifier.fillMaxWidth().clip(shape)
-            .background(Brush.linearGradient(listOf(Color(0xFF2F3466), CardColor)))
-            .border(1.dp, Color.White.copy(alpha = 0.08f), shape).padding(18.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
-    ) {
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                "جلسه‌های این هفته", Modifier.weight(1f),
-                style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold
-            )
-            Text("هفته‌ی ${fa(week)} از ${fa(TOTAL_SESSIONS / 3)}", color = TextSub, style = MaterialTheme.typography.labelLarge)
+private fun WeekCard() {
+    val context = LocalContext.current
+    val training = trainingDays(context)
+    val done = doneThisWeek(context)
+    val today = todayIndex()
+    val names = listOf("شنبه", "یکشنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنجشنبه", "جمعه")
+    val doneToday = today in done
+    val rest = today !in training && !doneToday
+
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        // باکس امروز
+        val box = RoundedCornerShape(28.dp)
+        Row(
+            Modifier.fillMaxWidth().clip(box)
+                .background(Brush.horizontalGradient(listOf(CardColor, Color(0xFF123F55))))
+                .border(1.dp, Mint.copy(alpha = 0.3f), box).padding(14.dp),
+            horizontalArrangement = Arrangement.spacedBy(14.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box {
+                Box(
+                    Modifier.size(64.dp).clip(CircleShape)
+                        .background(if (rest) Color.White.copy(alpha = 0.10f) else Mint),
+                    contentAlignment = Alignment.Center
+                ) {
+                    AsyncImage(
+                        weekIcon(rest), null, Modifier.size(38.dp),
+                        colorFilter = ColorFilter.tint(if (rest) TextMain else OnButton)
+                    )
+                }
+            }
+            Column(Modifier.weight(1f)) {
+                Text(names[today], style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = TextMain)
+                Text(if (doneToday) "تمرین انجام شد" else if (rest) "روز استراحت" else "روز تمرین", color = TextSub)
+            }
+            if (doneToday) {
+                Box(Modifier.width(1.dp).height(48.dp).background(Color.White.copy(alpha = 0.15f)))
+                Canvas(Modifier.size(44.dp)) {
+                    fun line(x1: Float, y1: Float, x2: Float, y2: Float, w: Float) = drawLine(
+                        Mint, Offset(size.width * x1, size.height * y1), Offset(size.width * x2, size.height * y2),
+                        strokeWidth = w.dp.toPx(), cap = StrokeCap.Round
+                    )
+                    // تیک و سه خط درخشش
+                    line(0.30f, 0.62f, 0.50f, 0.82f, 5f)
+                    line(0.50f, 0.82f, 0.92f, 0.38f, 5f)
+                    line(0.12f, 0.58f, 0.02f, 0.58f, 3f)
+                    line(0.22f, 0.36f, 0.12f, 0.26f, 3f)
+                    line(0.44f, 0.24f, 0.42f, 0.08f, 3f)
+                }
+            }
         }
-        // سه ایستگاه متصل به هم
-        Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            val doneColor = Color(0xFF3B4274) // آبیِ کم‌رنگ برای جلسه‌ی انجام‌شده
-            repeat(3) { i ->
-                if (i > 0) Box(
-                    Modifier.weight(1f).padding(horizontal = 6.dp).height(4.dp).clip(CircleShape)
-                        .background(if (i <= completed) doneColor else Color.White.copy(alpha = 0.10f))
+
+        // هفته: همه‌ی روزها روی یک کارت، فقط امروز رنگی است
+        val strip = RoundedCornerShape(24.dp)
+        Row(
+            Modifier.fillMaxWidth().clip(strip).background(CardColor.copy(alpha = 0.7f))
+                .border(1.dp, Color.White.copy(alpha = 0.07f), strip).padding(6.dp),
+            horizontalArrangement = Arrangement.spacedBy(2.dp)
+        ) {
+            names.indices.forEach { i ->
+                DayCapsule(
+                    fa(i + 1), isToday = i == today, isDone = i in done,
+                    isTraining = i in training || i in done, past = i < today,
+                    modifier = Modifier.weight(1f)
                 )
-                val isDone = i < completed
-                val isNext = i == completed
-                // هاله‌ی دور عدد
-                val halo = when {
-                    isNext -> Mint.copy(alpha = 0.20f)
-                    isDone -> doneColor.copy(alpha = 0.35f)
-                    else -> Color.Transparent
-                }
-                Box(Modifier.size(64.dp).clip(CircleShape).background(halo), contentAlignment = Alignment.Center) {
-                    val circle = Modifier.size(50.dp).clip(CircleShape)
-                    Box(
-                        when {
-                            isNext -> circle.background(ButtonGradient)
-                            isDone -> circle.background(doneColor)
-                            else -> circle.background(Color.White.copy(alpha = 0.06f))
-                                .border(2.dp, Color.White.copy(alpha = 0.14f), CircleShape)
-                        },
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(
-                            fa(i + 1),
-                            color = if (isNext) OnButton else TextSub,
-                            style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold
-                        )
-                    }
-                }
             }
         }
     }
 }
 
 @Composable
-private fun TotalCard(done: Int) {
+private fun DayCapsule(
+    number: String, isToday: Boolean, isDone: Boolean, isTraining: Boolean, past: Boolean, modifier: Modifier
+) {
+    val shape = RoundedCornerShape(18.dp)
+    val content = if (isToday) OnButton else TextMain
     Column(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(CardColor).padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp)
+        modifier.clip(shape)
+            .then(if (isToday) Modifier.background(ButtonGradient) else Modifier)
+            .alpha(if (past && !isDone) 0.4f else 1f)
+            .height(82.dp), // حدود ۱۵٪ کوتاه‌تر
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically)
     ) {
-        Row(Modifier.fillMaxWidth()) {
-            Text("پیشرفت کل برنامه", Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
-            Text("${fa(done)} از ${fa(TOTAL_SESSIONS)} جلسه", color = TextSub, style = MaterialTheme.typography.labelLarge)
-        }
-        Box(Modifier.fillMaxWidth().height(8.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.10f))) {
-            Box(Modifier.fillMaxWidth(done.toFloat() / TOTAL_SESSIONS).fillMaxHeight().clip(CircleShape).background(ButtonGradient))
-        }
+        // عدد کم‌رنگ است تا آیکن بیشتر دیده شود
+        Text(number, color = if (isToday) OnButton.copy(alpha = 0.6f) else TextSub.copy(alpha = 0.55f), fontWeight = FontWeight.Bold, fontSize = 17.sp)
+        AsyncImage(
+            weekIcon(!isTraining), if (isTraining) "تمرین" else "استراحت", Modifier.size(24.dp),
+            colorFilter = ColorFilter.tint(if (isDone && !isToday) Mint else content),
+            alpha = if (isTraining) 1f else 0.55f // استراحت آرام‌تر دیده می‌شود
+        )
     }
 }
 
+// آیکن‌ها از پوشه‌ی assets
+private fun weekIcon(rest: Boolean) = "file:///android_asset/" + if (rest) "reset.png" else "sport.png"
+
 @Composable
-private fun Chip(text: String) {
-    Text(
-        text, Modifier.clip(CircleShape).background(CardColor).padding(horizontal = 12.dp, vertical = 6.dp),
-        color = TextSub, style = MaterialTheme.typography.labelLarge
-    )
+private fun Stat(value: String, label: String, modifier: Modifier = Modifier) {
+    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
+        Text(value, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+        Text(label, color = TextSub, style = MaterialTheme.typography.labelMedium)
+    }
 }
 
 @Composable

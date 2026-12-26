@@ -14,6 +14,7 @@ private fun progress(context: Context) = context.getSharedPreferences("progress"
 fun completedSessions(context: Context) = progress(context).getInt("done", 0)
 fun completeSession(context: Context, number: Int) {
     val edit = progress(context).edit().putLong("lastDay", today())
+    edit.putStringSet("days", doneDays(context) + today().toString())
     if (number > completedSessions(context)) edit.putInt("done", number)
     edit.apply()
 }
@@ -22,6 +23,19 @@ private fun today(): Long {
     return (now + java.util.TimeZone.getDefault().getOffset(now)) / 86_400_000L
 }
 fun trainedToday(context: Context) = progress(context).getLong("lastDay", -1L) == today()
+
+// روزهای هفته: ۰ = شنبه ... ۶ = جمعه
+fun todayIndex() = java.util.Calendar.getInstance().get(java.util.Calendar.DAY_OF_WEEK) % 7
+// فعلاً شنبه، دوشنبه، چهارشنبه؛ بعداً کاربر در صفحه‌ی شروع انتخاب می‌کند
+fun trainingDays(context: Context): Set<Int> =
+    if (progress(context).getBoolean("oddDays", false)) setOf(1, 3, 5) else setOf(0, 2, 4)
+private fun doneDays(context: Context): Set<String> =
+    progress(context).getStringSet("days", emptySet()).orEmpty()
+fun doneThisWeek(context: Context): Set<Int> {
+    val start = today() - todayIndex()
+    val days = doneDays(context) + progress(context).getLong("lastDay", -1L).toString()
+    return (0..6).filter { (start + it).toString() in days }.toSet()
+}
 
 private const val BRIDGE = "glute-bridge"
 private val timed = setOf("plank-hold", "side-plank-hold", "bear-plank", "wall-sit")
