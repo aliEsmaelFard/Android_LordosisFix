@@ -1,6 +1,8 @@
 package app.faracode.lordosisfix
 
+import android.content.pm.ApplicationInfo
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -33,8 +35,16 @@ import app.faracode.lordosisfix.ui.theme.*
 
 private fun fa(n: Int) = n.toString().map { '۰' + (it - '0') }.joinToString("")
 
+// شبیه‌ساز روزها: برای تست true کن (فقط در نسخه‌ی debug کار می‌کند)
+private const val SHOW_TEST_PANEL = true
+
+// عنوان مشترک صفحه‌های اصلی
 @Composable
-fun HomeScreen(onStart: () -> Unit) {
+fun ScreenTitle(text: String) =
+    Text(text, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+
+@Composable
+fun HomeScreen(onStart: () -> Unit, onLight: () -> Unit) {
     val context = LocalContext.current
     val gender by rememberGender()
     val exercises = remember { loadExercises(context).associateBy { it.id } }
@@ -42,38 +52,51 @@ fun HomeScreen(onStart: () -> Unit) {
     val finished = done >= TOTAL_SESSIONS
     val trained = trainedToday(context)
     val number = (done + 1).coerceAtMost(TOTAL_SESSIONS)
-    val session = remember(number) { buildSession(number) }
-    val moves = remember(number) { session.map { it.id }.distinct() }
+    val easier = needsEasier(context)
+    val session = remember(number, easier) { buildSession(number, easier) }
+    val moves = remember(session) { session.map { it.id }.distinct() }
     // تخمین: هر تکرار حدود ۴ ثانیه، به‌اضافه‌ی استراحت
-    val minutes = remember(number) {
+    val minutes = remember(session) {
         (session.sumOf { (if (it.seconds > 0) it.seconds else it.reps * 4) + it.rest } + 59) / 60
     }
+    var openId by remember { mutableStateOf<String?>(null) }
     var ask by remember { mutableStateOf(false) }
+    val debug = SHOW_TEST_PANEL && context.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0
+
+    val today = todayIndex()
+    val training = trainingDays(context)
+    val trainNow = today in training && !trained
+    // روز تمرینی از همین هفته که گذشته و انجام نشده
+    val doneDaysNow = doneThisWeek(context)
+    val missed = today !in training && !trained &&
+            training.count { it < today } > doneDaysNow.count { it < today }
+    // در این حالت‌ها دکمه مستقیم جلسه را شروع می‌کند؛ وگرنه دیالوگ باز می‌شود
+    val canStart = !finished && !trained && (done == 0 || trainNow || missed)
+    val nextDay = (1..7).map { (today + it) % 7 }.first { it in training }
+    val heading = if (trainNow) "تمرین امروز" else "جلسه‌ی بعد · ${DAY_NAMES[nextDay]}"
 
     Column(Modifier.fillMaxSize().padding(horizontal = 20.dp)) {
         Column(
             Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(vertical = 16.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                Box(Modifier.width(4.dp).height(30.dp).clip(CircleShape).background(Mint))
-                Text("امروز", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
-            }
-            WeekCard()
+            ScreenTitle("امروز")
+            WeekCard(onDayClick = if (debug) { i -> dayOffset += i - todayIndex() } else null)
+            if (debug) TestPanel(number)
+            if (easier && !finished) Text("این جلسه سبک‌تر است (یک دور).", color = TextSub)
 
             if (finished) {
                 Text("برنامه را کامل کردی. آفرین!", style = MaterialTheme.typography.titleLarge, color = Warm)
             } else {
-                Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Stat(fa(minutes), "دقیقه", Modifier.weight(1f))
-                    Box(Modifier.width(1.dp).height(36.dp).background(Color.White.copy(alpha = 0.12f)))
-                    Stat(fa(moves.size), "حرکت", Modifier.weight(1f))
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Text(heading, Modifier.weight(1f), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                    Text("${fa(moves.size)} حرکت · ${fa(minutes)} دقیقه", color = TextSub, style = MaterialTheme.typography.labelLarge)
                 }
-                Text("حرکات", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                 moves.forEach { id ->
                     val name = exercises.getValue(id).name
                     Row(
-                        Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(CardColor).padding(8.dp),
+                        Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(CardColor)
+                            .clickable { openId = id }.padding(8.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         HoldGif(
@@ -85,10 +108,12 @@ fun HomeScreen(onStart: () -> Unit) {
                 }
             }
         }
-        if (!finished) GradientButton("شروع تمرین", Modifier.padding(bottom = 12.dp)) {
-            if (trained) ask = true else onStart()
+        GradientButton("شروع تمرین", Modifier.padding(bottom = 12.dp)) {
+            if (canStart) onStart() else ask = true
         }
     }
+
+    openId?.let { ExerciseSheet(exercises.getValue(it), gender) { openId = null } }
 
     if (ask) Dialog(onDismissRequest = { ask = false }) {
         Column(
@@ -97,28 +122,25 @@ fun HomeScreen(onStart: () -> Unit) {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            Box(
-                Modifier.size(72.dp).clip(CircleShape).background(Warm.copy(alpha = 0.15f)),
-                contentAlignment = Alignment.Center
-            ) { Text("🏅", style = MaterialTheme.typography.headlineLarge) }
-            Text("امروز تمرین کرده‌ای", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = TextMain)
-            Text(
-                "عضله‌ها برای قوی شدن به استراحت هم نیاز دارند. بهتر است جلسه‌ی بعد را فردا یا پس‌فردا بروی.",
-                color = TextSub, textAlign = TextAlign.Center
-            )
-            GradientButton("باشه، بعداً") { ask = false }
-            TextButton(onClick = { ask = false; onStart() }) { Text("همین حالا شروع می‌کنم", color = TextSub) }
+            if (trained) AsyncImage("file:///android_asset/win.png", null, Modifier.size(96.dp))
+            else AsyncImage(weekIcon(true), null, Modifier.size(72.dp), colorFilter = ColorFilter.tint(Warm))
+            Text(if (trained) "امروز تمرین کرده‌ای" else if (finished) "برنامه را کامل کرده‌ای" else "امروز روز استراحت است",
+                style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = TextMain)
+            Text("عضله‌ها برای قوی شدن به استراحت هم نیاز دارند. اگر دوست داری حرکت کنی، تمرین سبک را انجام بده.",
+                color = TextSub, textAlign = TextAlign.Center)
+            GradientButton("شروع تمرین سبک") { ask = false; onLight() }
+            TextButton(onClick = { ask = false }) { Text("باشه، بعداً", color = TextSub) }
         }
     }
 }
 
 @Composable
-private fun WeekCard() {
+private fun WeekCard(onDayClick: ((Int) -> Unit)?) {
     val context = LocalContext.current
     val training = trainingDays(context)
     val done = doneThisWeek(context)
     val today = todayIndex()
-    val names = listOf("شنبه", "یکشنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنجشنبه", "جمعه")
+    val names = DAY_NAMES
     val doneToday = today in done
     val rest = today !in training && !doneToday
 
@@ -177,6 +199,7 @@ private fun WeekCard() {
                     fa(i + 1), isToday = i == today, isDone = i in done,
                     isTraining = i in training || i in done, past = i < today,
                     modifier = Modifier.weight(1f)
+                        .then(if (onDayClick != null) Modifier.clip(RoundedCornerShape(18.dp)).clickable { onDayClick(i) } else Modifier)
                 )
             }
         }
@@ -210,11 +233,18 @@ private fun DayCapsule(
 // آیکن‌ها از پوشه‌ی assets
 private fun weekIcon(rest: Boolean) = "file:///android_asset/" + if (rest) "reset.png" else "sport.png"
 
+// ابزار تست؛ فقط در نسخه‌ی debug دیده می‌شود
 @Composable
-private fun Stat(value: String, label: String, modifier: Modifier = Modifier) {
-    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(value, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
-        Text(label, color = TextSub, style = MaterialTheme.typography.labelMedium)
+private fun TestPanel(number: Int) {
+    val context = LocalContext.current
+    Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+        Text("تست · جلسه‌ی ${fa(number)} · جابه‌جایی: ${dayOffset} روز", color = Warm, style = MaterialTheme.typography.labelMedium)
+        Row(Modifier.fillMaxWidth()) {
+            TextButton({ dayOffset-- }, Modifier.weight(1f)) { Text("روز قبل") }
+            TextButton({ dayOffset++ }, Modifier.weight(1f)) { Text("روز بعد") }
+            TextButton({ completeSession(context, number) }, Modifier.weight(1f)) { Text("ثبت تمرین") }
+            TextButton({ resetProgress(context) }, Modifier.weight(1f)) { Text("از اول") }
+        }
     }
 }
 

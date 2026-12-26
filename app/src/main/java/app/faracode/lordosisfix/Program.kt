@@ -1,6 +1,10 @@
 package app.faracode.lordosisfix
 
 import android.content.Context
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.setValue
 
 // برنامه‌ی ۲۶ هفته‌ای، هفته‌ای ۳ جلسه. عددها باید به تأیید فیزیوتراپیست برسند.
 const val TOTAL_SESSIONS = 78
@@ -10,22 +14,62 @@ data class Step(
     val reps: Int = 0, val seconds: Int = 0, val note: String = "", val rest: Int = 20
 )
 
-private fun progress(context: Context) = context.getSharedPreferences("progress", Context.MODE_PRIVATE)
+// فقط برای تست (در نسخه‌ی debug): چند روز از امروزِ واقعی جلو یا عقب هستیم
+var dayOffset by mutableLongStateOf(0L)
+private var progressVersion by mutableIntStateOf(0) // بعد از پاک کردن، صفحه تازه شود
+
+val DAY_NAMES = listOf("شنبه", "یکشنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنجشنبه", "جمعه")
+
+private fun progress(context: Context): android.content.SharedPreferences {
+    progressVersion // خواندن این مقدار، صفحه را به تغییرات حساس می‌کند
+    return context.getSharedPreferences("progress", Context.MODE_PRIVATE)
+}
+fun resetProgress(context: Context) {
+    progress(context).edit().clear().apply()
+    dayOffset = 0
+    progressVersion++
+}
 fun completedSessions(context: Context) = progress(context).getInt("done", 0)
 fun completeSession(context: Context, number: Int) {
     val edit = progress(context).edit().putLong("lastDay", today())
     edit.putStringSet("days", doneDays(context) + today().toString())
     if (number > completedSessions(context)) edit.putInt("done", number)
+    edit.putInt("lastFeeling", FEEL_GOOD) // اگر جواب ندهد، جلسه‌ی بعد عادی است
     edit.apply()
+    progressVersion++
 }
-private fun today(): Long {
+fun today(): Long {
     val now = System.currentTimeMillis()
-    return (now + java.util.TimeZone.getDefault().getOffset(now)) / 86_400_000L
+    return (now + java.util.TimeZone.getDefault().getOffset(now)) / 86_400_000L + dayOffset
 }
-fun trainedToday(context: Context) = progress(context).getLong("lastDay", -1L) == today()
+fun trainedToday(context: Context) = todayIndex() in doneThisWeek(context)
+
+// حس کاربر بعد از جلسه
+const val FEEL_GOOD = 0
+const val FEEL_SOME_PAIN = 1
+const val FEEL_BAD_PAIN = 2
+
+// سابقه به شکل «شماره‌ی جلسه:حس»؛ برای نمودار صفحه‌ی پیشرفت
+fun feelings(context: Context): List<Pair<Int, Int>> =
+    progress(context).getString("feelings", "").orEmpty().split(",").filter { it.isNotEmpty() }
+        .map { it.substringBefore(":").toInt() to it.substringAfter(":").toInt() }
+
+fun saveFeeling(context: Context, feeling: Int) {
+    val all = feelings(context) + (completedSessions(context) to feeling)
+    progress(context).edit()
+        .putString("feelings", all.joinToString(",") { "${it.first}:${it.second}" })
+        .putInt("lastFeeling", feeling).apply()
+    progressVersion++
+}
+
+// بعد از جلسه‌ی دردناک، جلسه‌ی بعد سبک‌تر است
+fun needsEasier(context: Context) = progress(context).getInt("lastFeeling", FEEL_GOOD) != FEEL_GOOD
+
+// روزهایی که تمرین شده (شماره‌ی روز از ۱ ژانویه‌ی ۱۹۷۰)
+fun trainedDays(context: Context): Set<Long> = doneDays(context).map { it.toLong() }.toSet()
 
 // روزهای هفته: ۰ = شنبه ... ۶ = جمعه
-fun todayIndex() = java.util.Calendar.getInstance().get(java.util.Calendar.DAY_OF_WEEK) % 7
+fun todayIndex() = ((today() + 5) % 7).toInt() // روز صفرِ تقویم یونیکس پنجشنبه بود
 // فعلاً شنبه، دوشنبه، چهارشنبه؛ بعداً کاربر در صفحه‌ی شروع انتخاب می‌کند
 fun trainingDays(context: Context): Set<Int> =
     if (progress(context).getBoolean("oddDays", false)) setOf(1, 3, 5) else setOf(0, 2, 4)
@@ -104,7 +148,7 @@ private fun steps(id: String, section: String, week: Int, rest: Int): List<Step>
     else listOf(step)
 }
 
-fun buildSession(number: Int): List<Step> {
+fun buildSession(number: Int, easier: Boolean = false): List<Step> {
     val n = (number - 1).coerceIn(0, TOTAL_SESSIONS - 1)
     val week = n / 3 + 1
     // هفته‌ی رایگان: پربار و متنوع، ولی همچنان مبتدی
@@ -120,10 +164,26 @@ fun buildSession(number: Int): List<Step> {
         if (week >= 9) add(if (n % 2 == 0) "og-90-90-hip-switch" else "worlds-greatest-stretch")
     }.flatMap { steps(it, "گرم کردن", week, 20) }
 
-    val rounds = (1..2).flatMap { r ->
+    val count = if (easier) 1 else 2 // سبک‌تر: یک دور
+    val rounds = (1..count).flatMap { r ->
         main.flatMapIndexed { i, id ->
-            steps(id, "تمرین اصلی · دور $r از ۲", week, if (i == main.lastIndex) 45 else 20)
+            steps(id, "تمرین اصلی · دور $r از $count", week, if (i == main.lastIndex) 45 else 20)
         }
     }
     return warmUp + rounds + coolDown(week, n).flatMap { steps(it, "سرد کردن", week, 15) }
+}
+
+// تمرین سبک (حدود ۵ دقیقه): جزو برنامه نیست و شمارنده را جلو نمی‌برد
+fun buildLightSession(): List<Step> {
+    val catCow = Step("cat-cow-stretch", "تمرین سبک", reps = 8)
+    val childPose = Step("childs-pose", "تمرین سبک", seconds = 30, rest = 15)
+    return listOf(
+        catCow,
+        childPose,
+        Step("kneeling-hip-flexor-stretch", "تمرین سبک", seconds = 30, note = "سمت راست", rest = 10),
+        Step("kneeling-hip-flexor-stretch", "تمرین سبک", seconds = 30, note = "سمت چپ"),
+        Step("dead-bug", "تمرین سبک", reps = 8, rest = 30),
+        catCow,
+        childPose
+    )
 }

@@ -40,7 +40,7 @@ fun PlanScreen(onBuy: () -> Unit) {
         contentPadding = PaddingValues(20.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        item { Text("برنامه‌ی ۱۲ هفته‌ای", style = MaterialTheme.typography.headlineSmall) }
+        item { ScreenTitle("برنامه") }
         items(exercises, key = { it.id }) { ex ->
             Card(Modifier.fillMaxWidth().clickable { openId = if (openId == ex.id) null else ex.id }) {
                 Column(Modifier.padding(16.dp)) {

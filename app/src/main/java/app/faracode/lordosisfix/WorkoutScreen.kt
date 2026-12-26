@@ -38,7 +38,7 @@ import coil.request.ImageRequest
 import kotlinx.coroutines.delay
 
 @Composable
-fun WorkoutScreen(onDone: () -> Unit) {
+fun WorkoutScreen(light: Boolean = false, onDone: () -> Unit) {
     val context = LocalContext.current
     val view = LocalView.current
     val gender by rememberGender()
@@ -46,7 +46,8 @@ fun WorkoutScreen(onDone: () -> Unit) {
     val tone = remember { ToneGenerator(AudioManager.STREAM_MUSIC, 90) }
 
     val number = rememberSaveable { (completedSessions(context) + 1).coerceAtMost(TOTAL_SESSIONS) }
-    val session = remember { buildSession(number) }
+    val easier = rememberSaveable { needsEasier(context) }
+    val session = remember { if (light) buildLightSession() else buildSession(number, easier) }
 
     var index by rememberSaveable { mutableIntStateOf(0) }
     var resting by rememberSaveable { mutableStateOf(false) }
@@ -69,7 +70,10 @@ fun WorkoutScreen(onDone: () -> Unit) {
     }
 
     fun next() {
-        if (index == session.lastIndex) { completeSession(context, number); onDone(); return }
+        if (index == session.lastIndex) {
+            if (!light) completeSession(context, number) // تمرین سبک ثبت نمی‌شود
+            onDone(); return
+        }
         leftMs = step.rest * 1000
         total = step.rest
         resting = true
@@ -123,8 +127,8 @@ fun WorkoutScreen(onDone: () -> Unit) {
     Column(Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 8.dp),
         horizontalAlignment = Alignment.CenterHorizontally) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Text("جلسه $number", style = MaterialTheme.typography.titleMedium)
-            Text("  •  حرکت ${index + 1} از ${session.size}", color = TextSub)
+            Text(if (light) "تمرین سبک" else "جلسه $number", style = MaterialTheme.typography.titleMedium)
+            Text("  •  گام ${index + 1} از ${session.size}", color = TextSub)
             Spacer(Modifier.weight(1f))
             TextButton(onClick = { sound = !sound }) { Text(if (sound) "🔊" else "🔇") }
         }
@@ -193,7 +197,7 @@ fun WorkoutScreen(onDone: () -> Unit) {
                 Text("$title  ⓘ", style = MaterialTheme.typography.titleLarge,
                     color = TextMain, textAlign = TextAlign.Center)
             }
-            val hint = if (step.id == "dead-bug" && number <= 3) "فقط کمر را به زمین فشار دهید؛ دست و پا ثابت."
+            val hint = if (step.id == "dead-bug" && (light || number <= 3)) "فقط کمر را به زمین فشار دهید؛ دست و پا ثابت."
             else ex.steps[tip % ex.steps.size]
             Text(hint, style = MaterialTheme.typography.bodyMedium, color = TextSub,
                 textAlign = TextAlign.Center, minLines = 2)

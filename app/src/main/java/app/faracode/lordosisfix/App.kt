@@ -47,15 +47,16 @@ fun App() {
                 composable("welcome") { WelcomeScreen { nav.navigate("assessment") } }
                 page("assessment") { AssessmentScreen(onNext = { nav.navigate("plans") }) }
                 page("plans") { PlansScreen { finishOnboarding() } }
-                page("home") { HomeScreen(onStart = { nav.navigate("workout") }) }
+                page("home") {
+                    HomeScreen(onStart = { nav.navigate("workout") }, onLight = { nav.navigate("light") })
+                }
                 page("plan") { PlanScreen(onBuy = { nav.navigate("purchase") }) }
                 page("purchase") { PlansScreen { nav.popBackStack() } }
-                page("progress") { Screen("پیشرفت") }
+                page("progress") { ProgressScreen() }
                 page("account") { ReviewScreen() }
                 page("workout") { WorkoutScreen(onDone = { nav.navigate("done") { popUpTo("home") } }) }
-                page("done") {
-                    Screen("پایان جلسه", "برگشت به خانه" to { nav.popBackStack("home", false) })
-                }
+                page("light") { WorkoutScreen(light = true, onDone = { nav.popBackStack() }) }
+                page("done") { DoneScreen(onHome = { nav.popBackStack("home", false) }) }
             }
         }
     }
@@ -77,17 +78,6 @@ private fun BottomBar(nav: NavHostController, route: String?) {
                 icon = { Text(icon) },
                 label = { Text(label) }
             )
-        }
-    }
-}
-
-// صفحه‌ی موقت
-@Composable
-private fun Screen(title: String, action: Pair<String, () -> Unit>? = null) {
-    Column(Modifier.fillMaxSize().padding(20.dp), verticalArrangement = Arrangement.SpaceBetween) {
-        Text(title, style = MaterialTheme.typography.headlineMedium)
-        if (action != null) Button(onClick = { action.second() }, modifier = Modifier.fillMaxWidth().height(56.dp)) {
-            Text(action.first)
         }
     }
 }
