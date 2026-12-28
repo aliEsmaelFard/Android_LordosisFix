@@ -7,16 +7,18 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.*
 import app.faracode.lordosisfix.ui.theme.*
 
 private val tabs = listOf(
-    Triple("home", "امروز", "🏠"),
-    Triple("plan", "برنامه", "📅"),
-    Triple("progress", "پیشرفت", "📈"),
-    Triple("account", "حساب", "👤")
+    Triple("home", "امروز", R.drawable.ic_nav_home),
+    Triple("plan", "برنامه", R.drawable.ic_nav_plan),
+    Triple("guide", "دانشنامه", R.drawable.ic_nav_guide),
+    Triple("progress", "پیشرفت", R.drawable.ic_nav_progress),
+    Triple("account", "حساب", R.drawable.ic_nav_account)
 )
 
 @Composable
@@ -51,6 +53,18 @@ fun App() {
                     HomeScreen(onStart = { nav.navigate("workout") }, onLight = { nav.navigate("light") })
                 }
                 page("plan") { PlanScreen(onBuy = { nav.navigate("purchase") }) }
+                page("guide") {
+                    GuideScreen(
+                        onPlan = {
+                            nav.navigate("plan") {
+                                popUpTo("home") { saveState = true }
+                                launchSingleTop = true
+                                restoreState = true
+                            }
+                        },
+                        onBuy = { nav.navigate("purchase") }
+                    )
+                }
                 page("purchase") { PlansScreen { nav.popBackStack() } }
                 page("progress") { ProgressScreen() }
                 page("account") { ReviewScreen() }
@@ -75,7 +89,7 @@ private fun BottomBar(nav: NavHostController, route: String?) {
                         restoreState = true
                     }
                 },
-                icon = { Text(icon) },
+                icon = { Icon(painterResource(icon), contentDescription = null) },
                 label = { Text(label) }
             )
         }
