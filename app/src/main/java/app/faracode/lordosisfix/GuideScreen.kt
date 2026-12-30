@@ -168,7 +168,7 @@ private fun SearchBar(query: String, onChange: (String) -> Unit) {
         modifier = Modifier.fillMaxWidth(),
         decorationBox = { field ->
             Row(
-                Modifier.height(48.dp).background(Color.White.copy(alpha = 0.08f), CircleShape)
+                Modifier.height(48.dp).background(Overlay.copy(alpha = 0.08f), CircleShape)
                     .padding(horizontal = 16.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {

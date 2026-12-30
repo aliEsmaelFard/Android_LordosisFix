@@ -107,7 +107,7 @@ fun ExerciseSheet(exercise: Exercise, gender: String, onClose: () -> Unit) {
     ModalBottomSheet(
         onDismissRequest = onClose,
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-        containerColor = Color(0xFF1D1A45),
+        containerColor = CardColor,
         contentColor = TextMain
     ) {
         val list = rememberLazyListState()
@@ -178,7 +178,7 @@ fun ExerciseSheet(exercise: Exercise, gender: String, onClose: () -> Unit) {
             // تا وقتی محتوای بیشتری پایین است دیده می‌شود
             if (list.canScrollForward) Box(
                 Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(72.dp)
-                    .background(Brush.verticalGradient(listOf(Color.Transparent, Color(0xFF1D1A45)))),
+                    .background(Brush.verticalGradient(listOf(Color.Transparent, CardColor))),
                 contentAlignment = Alignment.BottomCenter
             ) {
                 val bounce by rememberInfiniteTransition(label = "hint").animateFloat(

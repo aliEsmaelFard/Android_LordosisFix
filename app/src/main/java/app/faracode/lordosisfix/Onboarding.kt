@@ -45,7 +45,7 @@ fun setOnboarded(context: Context) = appPrefs(context).edit().putBoolean("onboar
 
 @Composable
 fun WelcomeScreen(onNext: () -> Unit) {
-    val night = Color(0xFF110F2C)
+    val night = BackgroundEnd
     // ورود نرم متن‌ها
     val appear = remember { Animatable(0f) }
     LaunchedEffect(Unit) { appear.animateTo(1f, tween(900, delayMillis = 150)) }
@@ -128,7 +128,7 @@ private data class Offer(
     val sessions: Int, val moves: Int, val accent: Color, val perks: List<String>
 )
 
-private val Green = Color(0xFF00A86B)
+private val Green get() = Mint
 
 // از ارزان به گران
 private val offers = listOf(
@@ -171,15 +171,7 @@ fun PlansScreen(onFree: () -> Unit) {
         }
 
         val shape = RoundedCornerShape(20.dp)
-        Box(
-            Modifier.padding(top = 10.dp).fillMaxWidth().height(60.dp).clip(shape)
-                .background(Green)
-                .clickable { notice = true },
-            contentAlignment = Alignment.Center
-        ) {
-            Text("خرید اشتراک «${offers[choice].name}»", color = Color.White,
-                style = MaterialTheme.typography.titleLarge)
-        }
+        BuyButton("خرید اشتراک «${offers[choice].name}»", Modifier.padding(top = 6.dp)) { notice = true }
         OutlinedButton(
             onClick = onFree,
             shape = shape,
@@ -201,13 +193,13 @@ private fun PlanCard(offer: Offer, selected: Boolean, featured: Boolean, onClick
         Column(
             Modifier.fillMaxWidth().clip(shape).background(CardColor)
                 .border(if (selected) 1.5.dp else 1.dp,
-                    if (selected) offer.accent else Color.White.copy(alpha = 0.10f), shape)
+                    if (selected) offer.accent else Overlay.copy(alpha = 0.10f), shape)
                 .selectable(selected = selected, onClick = onClick)
                 .animateContentSize()
         ) {
             Column(Modifier.padding(14.dp)) {
                 if (featured) Text(
-                    "به‌صرفه‌ترین", color = Color.White, style = MaterialTheme.typography.labelMedium,
+                    "به‌صرفه‌ترین", color = OnButton, style = MaterialTheme.typography.labelMedium,
                     modifier = Modifier.align(Alignment.Start).padding(bottom = 6.dp)
                         .background(Green, RoundedCornerShape(50)).padding(horizontal = 12.dp, vertical = 2.dp)
                 )

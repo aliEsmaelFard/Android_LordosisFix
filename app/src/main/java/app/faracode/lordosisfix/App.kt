@@ -67,7 +67,10 @@ fun App() {
                 }
                 page("purchase") { PlansScreen { nav.popBackStack() } }
                 page("progress") { ProgressScreen() }
-                page("account") { ReviewScreen() }
+                page("account") {
+                    AccountScreen(onBuy = { nav.navigate("purchase") }, onReview = { nav.navigate("review") })
+                }
+                page("review") { ReviewScreen() }
                 page("workout") { WorkoutScreen(onDone = { nav.navigate("done") { popUpTo("home") } }) }
                 page("light") { WorkoutScreen(light = true, onDone = { nav.popBackStack() }) }
                 page("done") { DoneScreen(onHome = { nav.popBackStack("home", false) }) }

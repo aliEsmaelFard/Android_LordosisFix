@@ -128,7 +128,7 @@ private fun WeekItem(
             Box(
                 Modifier.size(44.dp).clip(CircleShape).then(
                     if (complete) Modifier.background(ButtonGradient)
-                    else Modifier.background(Color.White.copy(alpha = 0.08f))
+                    else Modifier.background(Overlay.copy(alpha = 0.08f))
                 ),
                 contentAlignment = Alignment.Center
             ) {
@@ -147,7 +147,7 @@ private fun WeekItem(
             Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 repeat(3) {
                     Box(Modifier.size(8.dp).background(
-                        if (it < doneInWeek) Mint else Color.White.copy(alpha = 0.15f), CircleShape))
+                        if (it < doneInWeek) Mint else Overlay.copy(alpha = 0.15f), CircleShape))
                 }
             }
         }
@@ -164,7 +164,7 @@ private fun WeekItem(
                     val name = exercises.getValue(id).name
                     Row(
                         Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp))
-                            .background(Color.White.copy(alpha = 0.05f))
+                            .background(Overlay.copy(alpha = 0.05f))
                             .clickable { onMove(id) }.padding(8.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {

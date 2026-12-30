@@ -149,7 +149,7 @@ private fun WeekCard(onDayClick: ((Int) -> Unit)?) {
         val box = RoundedCornerShape(28.dp)
         Row(
             Modifier.fillMaxWidth().clip(box)
-                .background(Brush.horizontalGradient(listOf(CardColor, Color(0xFF123F55))))
+                .background(Brush.horizontalGradient(listOf(CardColor, HeroEnd)))
                 .border(1.dp, Mint.copy(alpha = 0.3f), box).padding(14.dp),
             horizontalArrangement = Arrangement.spacedBy(14.dp),
             verticalAlignment = Alignment.CenterVertically
@@ -157,7 +157,7 @@ private fun WeekCard(onDayClick: ((Int) -> Unit)?) {
             Box {
                 Box(
                     Modifier.size(64.dp).clip(CircleShape)
-                        .background(if (rest) Color.White.copy(alpha = 0.10f) else Mint),
+                        .background(if (rest) Overlay.copy(alpha = 0.10f) else Mint),
                     contentAlignment = Alignment.Center
                 ) {
                     AsyncImage(
@@ -171,7 +171,7 @@ private fun WeekCard(onDayClick: ((Int) -> Unit)?) {
                 Text(if (doneToday) "تمرین انجام شد" else if (rest) "روز استراحت" else "روز تمرین", color = TextSub)
             }
             if (doneToday) {
-                Box(Modifier.width(1.dp).height(48.dp).background(Color.White.copy(alpha = 0.15f)))
+                Box(Modifier.width(1.dp).height(48.dp).background(Overlay.copy(alpha = 0.15f)))
                 Canvas(Modifier.size(44.dp)) {
                     fun line(x1: Float, y1: Float, x2: Float, y2: Float, w: Float) = drawLine(
                         Mint, Offset(size.width * x1, size.height * y1), Offset(size.width * x2, size.height * y2),
@@ -191,7 +191,7 @@ private fun WeekCard(onDayClick: ((Int) -> Unit)?) {
         val strip = RoundedCornerShape(24.dp)
         Row(
             Modifier.fillMaxWidth().clip(strip).background(CardColor.copy(alpha = 0.7f))
-                .border(1.dp, Color.White.copy(alpha = 0.07f), strip).padding(6.dp),
+                .border(1.dp, Overlay.copy(alpha = 0.07f), strip).padding(6.dp),
             horizontalArrangement = Arrangement.spacedBy(2.dp)
         ) {
             names.indices.forEach { i ->

@@ -168,7 +168,7 @@ fun WorkoutScreen(light: Boolean = false, onDone: () -> Unit) {
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Column(
-                    Modifier.size(84.dp).background(Color(0xFF0E1024), RoundedCornerShape(20.dp)),
+                    Modifier.size(84.dp).background(BackgroundEnd, RoundedCornerShape(20.dp)),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center
                 ) {
@@ -245,7 +245,7 @@ private fun TimerBox(time: String, left: Int, progress: () -> Float, label: Stri
                 addRoundRect(RoundRect(w, w, size.width - w, size.height - w,
                     CornerRadius(28.dp.toPx())))
             }
-            drawPath(path, Color.White.copy(alpha = 0.08f), style = Stroke(w))
+            drawPath(path, Overlay.copy(alpha = 0.08f), style = Stroke(w))
             val measure = PathMeasure().apply { setPath(path, false) }
             val part = Path()
             measure.getSegment(0f, measure.length * progress().coerceIn(0f, 1f), part, true)

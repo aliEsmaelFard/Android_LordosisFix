@@ -70,9 +70,8 @@ fun trainedDays(context: Context): Set<Long> = doneDays(context).map { it.toLong
 
 // روزهای هفته: ۰ = شنبه ... ۶ = جمعه
 fun todayIndex() = ((today() + 5) % 7).toInt() // روز صفرِ تقویم یونیکس پنجشنبه بود
-// فعلاً شنبه، دوشنبه، چهارشنبه؛ بعداً کاربر در صفحه‌ی شروع انتخاب می‌کند
-fun trainingDays(context: Context): Set<Int> =
-    if (progress(context).getBoolean("oddDays", false)) setOf(1, 3, 5) else setOf(0, 2, 4)
+// کاربر در صفحه‌ی شروع یا «حساب» انتخاب می‌کند
+fun trainingDays(context: Context): Set<Int> = DAY_PLANS[dayPlan(context)]
 private fun doneDays(context: Context): Set<String> =
     progress(context).getStringSet("days", emptySet()).orEmpty()
 fun doneThisWeek(context: Context): Set<Int> {

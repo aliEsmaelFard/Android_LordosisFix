@@ -38,7 +38,7 @@ private const val SHOW_SAMPLE_DATA = true // بعد از دیدن، false کن
 
 private val SomePain = Color(0xFFF59E6B)
 private val BadPain = Color(0xFFE57373)
-private val Faint = Color.White.copy(alpha = 0.08f)
+private val Faint get() = Overlay.copy(alpha = 0.08f)
 
 private fun fa(n: Int) = n.toString().map { '۰' + (it - '0') }.joinToString("")
 private fun weekStart(day: Long) = day - (day + 5) % 7 // شنبه
@@ -140,7 +140,7 @@ private fun Hero(stats: Stats, weekCount: Int, grow: Float) {
     val shape = RoundedCornerShape(24.dp)
     Column(
         Modifier.fillMaxWidth().clip(shape)
-            .background(Brush.linearGradient(listOf(Color(0xFF2C2866), Color(0xFF123F55))))
+            .background(Brush.linearGradient(listOf(HeroStart, HeroEnd)))
             .border(1.dp, Mint.copy(alpha = 0.3f), shape).padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {

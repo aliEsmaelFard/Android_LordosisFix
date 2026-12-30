@@ -1,6 +1,9 @@
 package app.faracode.lordosisfix
 
+import android.Manifest
 import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
@@ -35,13 +38,21 @@ import coil.request.ImageRequest
 private const val FEMALE_X = -.4f
 private const val MALE_X = .2f
 // اندازه‌ی GIF: عرض تقسیم بر ارتفاع. کمتر = بلندتر (و کناره‌ها بیشتر بریده می‌شود)
-private const val RATIO = 0.5f
+private const val RATIO = 0.65f
 private const val MIRROR_FEMALE = false
 private const val MIRROR_MALE = true
 
 @Composable
 fun AssessmentScreen(onNext: () -> Unit) {
     var gender by rememberGender()
+    val context = LocalContext.current
+    fun next() {
+        scheduleReminder(context)
+        onNext()
+    }
+    val permission = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { next() }
 
     Column(Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 12.dp)) {
 
@@ -77,11 +88,19 @@ fun AssessmentScreen(onNext: () -> Unit) {
             Text("هر وقت خواستید می‌توانید مدل را عوض کنید.",
                 color = TextSub, style = MaterialTheme.typography.bodySmall,
                 textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+
+            Column(
+                Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(CardColor)
+            ) { ScheduleRows() }
         }
 
         val shape = RoundedCornerShape(20.dp)
         Button(
-            onClick = onNext,
+            onClick = {
+                if (reminderOn(context) && needsNotificationPermission(context)) {
+                    permission.launch(Manifest.permission.POST_NOTIFICATIONS)
+                } else next()
+            },
             shape = shape,
             colors = ButtonDefaults.buttonColors(containerColor = Color.Transparent, contentColor = OnButton),
             modifier = Modifier.fillMaxWidth().height(60.dp).background(ButtonGradient, shape)
