@@ -23,6 +23,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge(statusBarStyle = bars, navigationBarStyle = bars)
         if (isOnboarded(this)) scheduleReminder(this)
         setContent { AppTheme { App() } }
+        //setContent { AppTheme { VoiceTestScreen() } }
     }
 }
 
