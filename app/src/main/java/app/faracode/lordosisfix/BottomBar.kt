@@ -1,11 +1,9 @@
 package app.faracode.lordosisfix
 
-import android.content.pm.ApplicationInfo
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.*
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
-import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -14,40 +12,34 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.selected
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.faracode.lordosisfix.ui.theme.*
 
 private val LineWidth = 40.dp
-private val GlowWidth = 64.dp
 
-// منوی مینیمال با خط کشسان بالای صفحه‌ی انتخاب‌شده و نور نرم زیر آن
-@OptIn(ExperimentalFoundationApi::class)
+// نسخه‌ی توپر آیکون هر تب، برای صفحه‌ی انتخاب‌شده
+private val FILLED = mapOf(
+    "home" to R.drawable.nav_homex,
+    "plan" to R.drawable.calendar_monthx,
+    "guide" to R.drawable.menu_bookx,
+    "progress" to R.drawable.ic_nav_progressx,
+    "account" to R.drawable.personx
+)
+
+// منوی مینیمال: خط جداکننده‌ی نرم، خط کشسان بالای تب فعال
 @Composable
 fun BottomBar(tabs: List<Triple<String, String, Int>>, route: String?, onSelect: (String) -> Unit) {
-    val context = LocalContext.current
-    val debug = context.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0
     val current = tabs.indexOfFirst { it.first == route }.coerceAtLeast(0)
     val height = 48.dp + with(LocalDensity.current) { 24.sp.toDp() }
-    val shape = RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp)
 
-    Box(
-        Modifier.fillMaxWidth()
-            .shadow(18.dp, shape, ambientColor = Mint, spotColor = Mint)
-            .background(CardColor, shape)
-            .navigationBarsPadding()
-    ) {
+    Column(Modifier.fillMaxWidth().background(CardColor).navigationBarsPadding()) {
+        HorizontalDivider(thickness = 1.dp, color = Overlay.copy(alpha = 0.12f))
         BoxWithConstraints(Modifier.fillMaxWidth().height(height)) {
             val tab = maxWidth / tabs.size
             val move = updateTransition(current, label = "tab")
@@ -65,16 +57,6 @@ fun BottomBar(tabs: List<Triple<String, String, Int>>, route: String?, onSelect:
                 },
                 label = "end"
             ) { tab * it + (tab + LineWidth) / 2 }
-            val glow by move.animateDp(
-                transitionSpec = { spring(dampingRatio = 0.7f, stiffness = Spring.StiffnessMediumLow) },
-                label = "glow"
-            ) { tab * it + (tab - GlowWidth) / 2 }
-
-            // نوری که از خط به پایین می‌تابد
-            Box(
-                Modifier.offset(x = glow).size(GlowWidth, height)
-                    .background(Brush.verticalGradient(listOf(Mint.copy(alpha = 0.28f), Color.Transparent)))
-            )
             Box(
                 Modifier.offset(x = start).size((end - start).coerceAtLeast(0.dp), 4.dp)
                     .background(Mint, RoundedCornerShape(bottomStart = 4.dp, bottomEnd = 4.dp))
@@ -83,7 +65,7 @@ fun BottomBar(tabs: List<Triple<String, String, Int>>, route: String?, onSelect:
             Row(Modifier.fillMaxSize().selectableGroup()) {
                 tabs.forEachIndexed { index, (target, label, icon) ->
                     val on = index == current
-                    val color by animateColorAsState(if (on) Mint else TextSub, tween(300), label = "color")
+                    val color by animateColorAsState(if (on) Mint else TextSub.copy(alpha = 0.7f), tween(300), label = "color")
                     val iconTop by animateDpAsState(if (on) 15.dp else 24.dp, tween(300), label = "icon")
                     val scale by animateFloatAsState(
                         if (on) 1.15f else 1f,
@@ -94,18 +76,10 @@ fun BottomBar(tabs: List<Triple<String, String, Int>>, route: String?, onSelect:
 
                     Box(
                         Modifier.weight(1f).fillMaxHeight().clip(RoundedCornerShape(16.dp))
-                            .combinedClickable(
-                                role = Role.Tab,
-                                // موقت (فقط debug): نگه‌داشتن «حساب» اعلان آزمایشی می‌فرستد
-                                onLongClick = if (debug && target == "account") {
-                                    { showTestReminder(context) }
-                                } else null,
-                                onClick = { onSelect(target) }
-                            )
-                            .semantics { selected = on }
+                            .selectable(selected = on, role = Role.Tab) { onSelect(target) }
                     ) {
                         Icon(
-                            painterResource(icon),
+                            painterResource(if (on) FILLED.getValue(target) else icon),
                             contentDescription = null,
                             tint = color,
                             modifier = Modifier.align(Alignment.TopCenter).offset(y = iconTop).size(24.dp)
@@ -113,7 +87,7 @@ fun BottomBar(tabs: List<Triple<String, String, Int>>, route: String?, onSelect:
                         )
                         Text(
                             label,
-                            color = color,
+                            color = if (on) Mint else TextSub,
                             fontSize = 12.sp,
                             lineHeight = 18.sp,
                             fontWeight = FontWeight.Bold,

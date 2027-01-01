@@ -12,11 +12,11 @@ import androidx.navigation.compose.*
 import app.faracode.lordosisfix.ui.theme.*
 
 private val tabs = listOf(
-    Triple("home", "امروز", R.drawable.ic_nav_home),
-    Triple("plan", "برنامه", R.drawable.ic_nav_plan),
-    Triple("guide", "دانشنامه", R.drawable.ic_nav_guide),
+    Triple("home", "امروز", R.drawable.nav_home),
+    Triple("plan", "برنامه", R.drawable.calendar_month),
+    Triple("guide", "راهنما", R.drawable.menu_book),
     Triple("progress", "پیشرفت", R.drawable.ic_nav_progress),
-    Triple("account", "حساب", R.drawable.ic_nav_account)
+    Triple("account", "حساب", R.drawable.person)
 )
 
 @Composable

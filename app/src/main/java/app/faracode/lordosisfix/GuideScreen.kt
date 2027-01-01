@@ -121,7 +121,7 @@ fun GuideScreen(onPlan: () -> Unit, onBuy: () -> Unit) {
         contentPadding = PaddingValues(20.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        item { ScreenTitle("دانشنامه") }
+        item { ScreenTitle("راهنما") }
         item {
             SearchBar(query) { query = it }
         }

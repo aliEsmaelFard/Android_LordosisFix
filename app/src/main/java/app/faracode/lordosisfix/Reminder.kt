@@ -89,10 +89,12 @@ private fun showReminder(context: Context) {
         context, 0, Intent(context, MainActivity::class.java),
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
     )
+    val (title, text) = nextReminderMessage(context)
     val notification = NotificationCompat.Builder(context, CHANNEL_ID)
         .setSmallIcon(R.drawable.ic_bell)
-        .setContentTitle("وقت تمرین امروز است")
-        .setContentText("چند دقیقه برای کمرت وقت بگذار.")
+        .setContentTitle(title)
+        .setContentText(text)
+        .setStyle(NotificationCompat.BigTextStyle().bigText(text))
         .setContentIntent(open)
         .setAutoCancel(true)
         .build()

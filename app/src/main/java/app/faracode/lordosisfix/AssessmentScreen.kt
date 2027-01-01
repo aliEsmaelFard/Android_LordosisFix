@@ -46,10 +46,15 @@ private const val MIRROR_MALE = true
 fun AssessmentScreen(onNext: () -> Unit) {
     var gender by rememberGender()
     val context = LocalContext.current
-    fun next() {
+    var askBattery by remember { mutableStateOf(false) }
+    fun go() {
         scheduleReminder(context)
         onNext()
     }
+    fun next() {
+        if (reminderOn(context) && needsBatteryPermission(context)) askBattery = true else go()
+    }
+    if (askBattery) BatteryDialog { askBattery = false; go() }
     val permission = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission()
     ) { next() }

@@ -1,7 +1,11 @@
 package app.faracode.lordosisfix
 
 import android.Manifest
+import android.annotation.SuppressLint
+import android.content.Context
 import android.content.Intent
+import android.net.Uri
+import android.os.PowerManager
 import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -45,6 +49,7 @@ fun ScheduleRows() {
     var pickDays by remember { mutableStateOf(false) }
     var pickTime by remember { mutableStateOf(false) }
     var asked by remember { mutableIntStateOf(0) }
+    var askBattery by remember { mutableStateOf(false) }
     val focused = LocalWindowInfo.current.isWindowFocused
     val on = reminderOn(context)
     val hour = reminderHour(context)
@@ -69,7 +74,10 @@ fun ScheduleRows() {
     ) {
         Switch(
             checked = on,
-            onCheckedChange = { setReminderOn(context, it); if (it) ask() },
+            onCheckedChange = {
+                setReminderOn(context, it)
+                if (it) { ask(); askBattery = needsBatteryPermission(context) }
+            },
             colors = SwitchDefaults.colors(checkedTrackColor = Mint, checkedThumbColor = CardColor)
         )
     }
@@ -88,6 +96,8 @@ fun ScheduleRows() {
         )
     }
 
+    if (askBattery) BatteryDialog { askBattery = false }
+
     if (pickDays) {
         var plan by remember { mutableIntStateOf(dayPlan(context)) }
         WheelDialog("روزهای تمرین", { pickDays = false }, {
@@ -103,6 +113,7 @@ fun ScheduleRows() {
         var m by remember { mutableIntStateOf(minute) }
         WheelDialog("ساعت تمرین", { pickTime = false }, {
             setReminderTime(context, h, m); pickTime = false; ask()
+            askBattery = needsBatteryPermission(context)
         }) {
             // ساعت همیشه چپ و دقیقه راست باشد
             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
@@ -114,6 +125,40 @@ fun ScheduleRows() {
             }
         }
     }
+}
+
+fun needsBatteryPermission(context: Context) = !context.getSystemService(PowerManager::class.java)
+    .isIgnoringBatteryOptimizations(context.packageName)
+
+// توضیح کوتاه و بعد پنجره‌ی خود اندروید برای برداشتن محدودیت باتری
+@SuppressLint("BatteryLife")
+@Composable
+fun BatteryDialog(onDone: () -> Unit) {
+    val context = LocalContext.current
+    // بعد از بسته شدن پنجره‌ی اندروید، چه قبول کند چه نه، ادامه می‌دهیم
+    val request = rememberLauncherForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { onDone() }
+
+    AlertDialog(
+        onDismissRequest = onDone,
+        containerColor = CardColor,
+        title = { Text("یادآور سر وقت برسد") },
+        text = { Text("بعضی گوشی‌ها برای صرفه‌جویی باتری جلوی یادآور را می‌گیرند. در پنجره‌ی بعد اجازه بدهید برنامه محدود نشود.") },
+        confirmButton = {
+            TextButton(onClick = {
+                runCatching {
+                    request.launch(
+                        Intent(
+                            Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
+                            Uri.parse("package:${context.packageName}")
+                        )
+                    )
+                }.onFailure { onDone() }
+            }) { Text("باشه", color = Mint) }
+        },
+        dismissButton = { TextButton(onClick = onDone) { Text("بعداً", color = TextSub) } }
+    )
 }
 
 @Composable
