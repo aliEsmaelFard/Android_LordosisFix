@@ -7,9 +7,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
-import androidx.navigation.NavHostController
 import androidx.navigation.compose.*
 import app.faracode.lordosisfix.ui.theme.*
 
@@ -38,7 +36,15 @@ fun App() {
         Scaffold(
             containerColor = Color.Transparent,
             contentColor = TextMain,
-            bottomBar = { if (tabs.any { it.first == route }) BottomBar(nav, route) }
+            bottomBar = {
+                if (tabs.any { it.first == route }) BottomBar(tabs, route) { target ->
+                    nav.navigate(target) {
+                        popUpTo("home") { saveState = true }
+                        launchSingleTop = true
+                        restoreState = true
+                    }
+                }
+            }
         ) { padding ->
             val insets by rememberUpdatedState(padding) // همیشه مقدار تازه
             NavHost(nav, startDestination = start) {
@@ -75,26 +81,6 @@ fun App() {
                 page("light") { WorkoutScreen(light = true, onDone = { nav.popBackStack() }) }
                 page("done") { DoneScreen(onHome = { nav.popBackStack("home", false) }) }
             }
-        }
-    }
-}
-
-@Composable
-private fun BottomBar(nav: NavHostController, route: String?) {
-    NavigationBar(containerColor = CardColor) {
-        tabs.forEach { (target, label, icon) ->
-            NavigationBarItem(
-                selected = route == target,
-                onClick = {
-                    nav.navigate(target) {
-                        popUpTo("home") { saveState = true }
-                        launchSingleTop = true
-                        restoreState = true
-                    }
-                },
-                icon = { Icon(painterResource(icon), contentDescription = null) },
-                label = { Text(label) }
-            )
         }
     }
 }
