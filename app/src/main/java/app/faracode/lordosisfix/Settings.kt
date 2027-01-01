@@ -6,11 +6,16 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 private val Context.dataStore by preferencesDataStore("settings")
 private val GENDER = stringPreferencesKey("gender")
+
+// مقدار ذخیره‌شده، بدون مقدار موقتِ اولیه (برای صدای مربی)
+suspend fun savedGender(context: Context): String =
+    context.applicationContext.dataStore.data.first()[GENDER] ?: "female"
 
 @Composable
 fun rememberGender(): MutableState<String> {

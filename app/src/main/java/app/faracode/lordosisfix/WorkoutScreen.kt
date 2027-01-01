@@ -1,7 +1,5 @@
 package app.faracode.lordosisfix
 
-import android.media.AudioManager
-import android.media.ToneGenerator
 import android.os.Build
 import androidx.compose.foundation.border
 import androidx.compose.foundation.Canvas
@@ -43,7 +41,6 @@ fun WorkoutScreen(light: Boolean = false, onDone: () -> Unit) {
     val view = LocalView.current
     val gender by rememberGender()
     val exercises = remember { loadExercises(context).associateBy { it.id } }
-    val tone = remember { ToneGenerator(AudioManager.STREAM_MUSIC, 90) }
 
     val number = rememberSaveable { (completedSessions(context) + 1).coerceAtMost(TOTAL_SESSIONS) }
     val easier = rememberSaveable { needsEasier(context) }
@@ -63,19 +60,34 @@ fun WorkoutScreen(light: Boolean = false, onDone: () -> Unit) {
     val title = if (step.note.isEmpty()) ex.name else "${ex.name} · ${step.note}"
     var tip by remember(index) { mutableIntStateOf(0) }
 
+    // صدای مربی
+    val voice by produceState<String?>(null) { value = savedGender(context) }
+    var announced by rememberSaveable { mutableIntStateOf(-1) }
+    var finished by remember { mutableStateOf(false) }
+    var success by remember { mutableStateOf(false) } // حرکت قبلی کامل انجام شد
+
     // صفحه در طول تمرین خاموش نشود
     DisposableEffect(Unit) {
         view.keepScreenOn = true
-        onDispose { view.keepScreenOn = false; tone.release() }
+        onDispose {
+            view.keepScreenOn = false
+            if (!finished) Coach.stop() // جمله‌ی پایان تا آخر پخش شود
+        }
     }
 
-    fun next() {
+    fun next(completed: Boolean = false) { // رد کردن، صدای موفقیت ندارد
         if (index == session.lastIndex) {
             if (!light) completeSession(context, number) // تمرین سبک ثبت نمی‌شود
+            finished = true
+            val g = voice
+            if (sound && g != null) {
+                if (completed) Coach.say(context, g, Coach.SUCCESS, "done") else Coach.say(context, g, "done")
+            }
             onDone(); return
         }
         leftMs = step.rest * 1000
         total = step.rest
+        success = completed
         resting = true
         paused = false
         index++
@@ -84,6 +96,7 @@ fun WorkoutScreen(light: Boolean = false, onDone: () -> Unit) {
     fun previous() {
         if (index == 0) return
         index--
+        success = false
         resting = false
         paused = false
         leftMs = session[index].seconds * 1000
@@ -95,6 +108,34 @@ fun WorkoutScreen(light: Boolean = false, onDone: () -> Unit) {
         leftMs = session[index].seconds * 1000
         total = session[index].seconds
     }
+
+    // اعلام مرحله: در استراحت، step همان حرکت بعدی است
+    LaunchedEffect(index, resting, voice) {
+        val g = voice ?: return@LaunchedEffect
+        val sameStep = announced == index // استراحت همین حرکت تمام شده
+        announced = index
+        if (!sound) return@LaunchedEffect
+        val name = if (step.note == "سمت چپ") "other_side" else step.id
+        // «۸ تکرار» یا «۳۰ ثانیه نگه دارید»
+        val amount = if (step.seconds > 0) listOf("num_${step.seconds}", "hold_seconds")
+        else listOf("num_${step.reps}", "reps")
+        val names = when {
+            resting -> buildList {
+                if (success) add(Coach.SUCCESS)
+                add("rest")
+                if (index == session.indexOfFirst { "دور 2" in it.section }) add("round_two")
+                if (step.note != "سمت چپ") add("next_exercise")
+                add(name)
+                addAll(amount)
+            }
+            sameStep -> listOf("start") + amount
+            index == 0 -> listOf("ready", name) + amount + "start"
+            else -> listOf(name) + amount + "start" // برگشت به حرکت قبلی
+        }
+        Coach.say(context, g, *names.toTypedArray())
+    }
+
+    LaunchedEffect(paused) { if (paused) Coach.stop() }
 
     LaunchedEffect(index, resting, paused) {
         if (!paused && (resting || step.seconds > 0)) {
@@ -109,11 +150,15 @@ fun WorkoutScreen(light: Boolean = false, onDone: () -> Unit) {
                 val s = (leftMs + 999) / 1000
                 if (s != second) {
                     second = s
-                    if (sound && s in 1..3) tone.startTone(ToneGenerator.TONE_PROP_BEEP, 150)
+                    // شمارش معکوس سه ثانیه‌ی آخر، هم در استراحت و هم در حرکت
+                    val g = voice
+                    if (sound && g != null) {
+                        if (s in 1..3) Coach.say(context, g, "num_$s")
+                        else if (!resting && s == 10 && total > 10) Coach.say(context, g, "ten_left")
+                    }
                 }
             }
-            if (sound) tone.startTone(ToneGenerator.TONE_PROP_ACK, 400)
-            if (resting) endRest() else next()
+            if (resting) endRest() else next(completed = true)
         }
     }
 
@@ -130,7 +175,7 @@ fun WorkoutScreen(light: Boolean = false, onDone: () -> Unit) {
             Text(if (light) "تمرین سبک" else "جلسه $number", style = MaterialTheme.typography.titleMedium)
             Text("  •  گام ${index + 1} از ${session.size}", color = TextSub)
             Spacer(Modifier.weight(1f))
-            TextButton(onClick = { sound = !sound }) { Text(if (sound) "🔊" else "🔇") }
+            TextButton(onClick = { sound = !sound; if (!sound) Coach.stop() }) { Text(if (sound) "🔊" else "🔇") }
         }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
             session.indices.forEach { i ->
@@ -210,7 +255,7 @@ fun WorkoutScreen(light: Boolean = false, onDone: () -> Unit) {
                 Text("تکرار", color = TextSub, style = MaterialTheme.typography.titleMedium)
             }
             if (step.seconds > 0) MainButton(if (paused) "ادامه" else "توقف") { paused = !paused }
-            else MainButton("انجام شد ✓") { next() }
+            else MainButton("انجام شد ✓") { next(completed = true) }
             Row(Modifier.fillMaxWidth()) {
                 TextButton(onClick = { previous() }, enabled = index > 0, modifier = Modifier.weight(1f)) {
                     Text("قبلی")
